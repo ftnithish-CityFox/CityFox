@@ -947,6 +947,14 @@
         const STUDIO_WEB3FORMS_KEY = 'd046dc1d-c477-4a15-8b50-60106faafb01';
         // ==================================================
 
+        // ====== SALESFORCE WEB-TO-LEAD (creates a Lead in your org on submit) ======
+        // Your Salesforce Org ID. The booking posts to Salesforce's public
+        // Web-to-Lead endpoint, which inserts a Lead and fires your existing
+        // insert trigger. Standard fields only, no custom-field setup needed.
+        // Leave blank to disable; WhatsApp and email still work either way.
+        const STUDIO_SF_OID = '00Dfj00000ZvhFN';
+        // ==========================================================================
+
         // --- Slot Booking Feature ---
         const STUDIO_START = 9;   // 9:00 AM
         const STUDIO_END   = 21;  // 9:00 PM
@@ -1200,6 +1208,31 @@
                             'New slot booking\n\n' +
                             'Name: ' + name + '\n' +
                             'Mobile: ' + phone + '\n' +
+                            'Package(s): ' + pkgText + '\n' +
+                            'Total Hours: ' + hoursText + '\n' +
+                            'Date: ' + dateText + '\n' +
+                            'Time: ' + slotText + '\n' +
+                            'Total: ' + totalText
+                    })
+                }).catch(function () { /* silent: WhatsApp still delivers the booking */ });
+            }
+
+            // 1b) Create a Salesforce Lead via Web-to-Lead (fire-and-forget, like the
+            //     email above). mode:'no-cors' lets the cross-origin POST through; the
+            //     browser can't read Salesforce's reply, so success is assumed on a
+            //     completed request (same tradeoff as Web3Forms). The resulting Lead
+            //     insert fires your existing Salesforce trigger.
+            if (STUDIO_SF_OID && STUDIO_SF_OID.indexOf('YOUR_') === -1) {
+                fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    body: new URLSearchParams({
+                        oid: STUDIO_SF_OID,
+                        last_name: name,
+                        company: name + ' Inquiry',
+                        phone: phone,
+                        description:
                             'Package(s): ' + pkgText + '\n' +
                             'Total Hours: ' + hoursText + '\n' +
                             'Date: ' + dateText + '\n' +
