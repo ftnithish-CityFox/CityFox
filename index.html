@@ -394,22 +394,42 @@
         .dark .mobile-tab.active-tab {
             color: #fb923c;
         }
-        .mobile-tab::after {
-            content: "";
+        /* Minimalistic glowing caret symbol below active scroll tab */
+        .mobile-tab .tab-indicator {
             position: absolute;
-            bottom: -4px;
+            bottom: -8px;
             left: 50%;
-            width: 4px;
-            height: 4px;
-            border-radius: 9999px;
-            background: currentColor;
-            transform: translateX(-50%) scale(0);
+            font-size: 9px;
+            line-height: 1;
+            color: currentColor;
+            filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.55));
+            transform: translateX(-50%) translateY(4px) scale(0);
             opacity: 0;
-            transition: transform 0.35s var(--ios-spring), opacity 0.25s ease;
+            pointer-events: none;
+            transition: transform 0.38s var(--ios-spring), opacity 0.25s ease;
         }
-        .mobile-tab.active-tab::after {
-            transform: translateX(-50%) scale(1);
+        .mobile-tab.active-tab .tab-indicator {
+            transform: translateX(-50%) translateY(0) scale(1);
             opacity: 1;
+        }
+        /* Always-highlighted primary Book pill CTA in mobile bottom dock */
+        @keyframes bookHalo {
+            0%, 100% { box-shadow: 0 6px 18px -4px rgba(249, 115, 22, 0.45), 0 0 0 0 rgba(249, 115, 22, 0.28); }
+            50% { box-shadow: 0 8px 22px -4px rgba(249, 115, 22, 0.58), 0 0 0 4px rgba(249, 115, 22, 0); }
+        }
+        .mobile-book-cta {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            color: #ffffff !important;
+            animation: bookHalo 3.2s ease-in-out infinite;
+            transition: transform 0.28s var(--ios-spring), box-shadow 0.3s ease;
+        }
+        .mobile-book-cta:active {
+            transform: scale(0.94);
+        }
+        .mobile-book-cta.active-tab {
+            animation: none;
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 2.5px rgba(249, 115, 22, 0.32), 0 8px 22px -4px rgba(249, 115, 22, 0.65);
         }
 
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -625,22 +645,25 @@
     </nav>
 
     <!-- Mobile Bottom Tab Bar -->
-    <nav id="mobile-bottom-nav" class="md:hidden fixed left-1/2 transform -translate-x-1/2 w-[92%] max-w-md z-40 glass-nav rounded-3xl px-6 py-3 shadow-soft dark:shadow-glow flex justify-between items-center">
-        <a href="#explore" data-section="explore" class="mobile-tab active-tab flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
-            <i class="ph ph-squares-four text-2xl"></i>
+    <nav id="mobile-bottom-nav" class="md:hidden fixed left-1/2 transform -translate-x-1/2 w-[92%] max-w-md z-40 glass-nav rounded-3xl px-4 py-2.5 shadow-soft dark:shadow-glow flex justify-between items-center">
+        <a href="#explore" data-section="explore" class="mobile-tab active-tab flex flex-col items-center gap-0.5 px-2.5 py-1 text-gray-500 dark:text-gray-400">
+            <i class="ph ph-squares-four text-[22px]"></i>
             <span class="text-[10px] font-medium">Explore</span>
+            <i class="tab-indicator ph-fill ph-caret-up" aria-hidden="true"></i>
         </a>
-        <a href="#about" data-section="about" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
-            <i class="ph ph-info text-2xl"></i>
+        <a href="#about" data-section="about" class="mobile-tab flex flex-col items-center gap-0.5 px-2.5 py-1 text-gray-500 dark:text-gray-400">
+            <i class="ph ph-info text-[22px]"></i>
             <span class="text-[10px] font-medium">About</span>
+            <i class="tab-indicator ph-fill ph-caret-up" aria-hidden="true"></i>
         </a>
-        <a href="#services" data-section="services" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
-            <i class="ph ph-camera text-2xl"></i>
+        <a href="#services" data-section="services" class="mobile-tab flex flex-col items-center gap-0.5 px-2.5 py-1 text-gray-500 dark:text-gray-400">
+            <i class="ph ph-camera text-[22px]"></i>
             <span class="text-[10px] font-medium">Services</span>
+            <i class="tab-indicator ph-fill ph-caret-up" aria-hidden="true"></i>
         </a>
-        <a href="#contact" data-section="contact" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 dark:text-gray-400">
-            <i class="ph ph-calendar-plus text-2xl"></i>
-            <span class="text-[10px] font-medium">Book</span>
+        <a href="#contact" data-section="contact" class="mobile-tab mobile-book-cta cta-shimmer flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-white font-semibold text-xs">
+            <i class="ph-fill ph-calendar-plus text-lg"></i>
+            <span>Book</span>
         </a>
     </nav>
 
