@@ -121,6 +121,12 @@
     </script>
 
     <style>
+        :root {
+            --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ios-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
         html { scroll-behavior: smooth; }
         body {
             background-color: #F5F5F7;
@@ -130,45 +136,232 @@
 
         /* Glassmorphism utilities */
         .glass-nav {
-            background: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.55);
         }
         .dark .glass-nav {
-            background: rgba(28, 28, 30, 0.6);
+            background: rgba(28, 28, 30, 0.65);
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dynamic Island scroll condense (Desktop Nav) */
+        #desktop-nav {
+            transition: width 0.5s var(--ios-ease),
+                        max-width 0.5s var(--ios-ease),
+                        padding 0.45s var(--ios-ease),
+                        background-color 0.4s ease,
+                        box-shadow 0.4s ease;
+        }
+        #desktop-nav.nav-scrolled {
+            max-width: 62rem;
+            padding-top: 0.55rem;
+            padding-bottom: 0.55rem;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.14);
+        }
+        .dark #desktop-nav.nav-scrolled {
+            background: rgba(28, 28, 30, 0.8);
+            box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        /* iOS segmented sliding pill in Desktop Nav */
+        #nav-pill {
+            transition: left 0.45s var(--ios-spring),
+                        width 0.45s var(--ios-spring),
+                        opacity 0.25s ease;
+        }
+
+        /* Sun/Moon smooth morph */
+        .theme-icon-wrap {
+            position: relative;
+            width: 2.25rem;
+            height: 2.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-icon-wrap .icon-moon,
+        .theme-icon-wrap .icon-sun {
+            position: absolute;
+            transition: transform 0.5s var(--ios-spring), opacity 0.35s var(--ios-ease);
+        }
+        .theme-icon-wrap .icon-moon {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+        .theme-icon-wrap .icon-sun {
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+        }
+        .dark .theme-icon-wrap .icon-moon {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+        .dark .theme-icon-wrap .icon-sun {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        /* Hero entrance animation (above-the-fold) */
+        @keyframes heroSpringIn {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.97);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        .ios-hero-enter {
+            animation: heroSpringIn 0.85s var(--ios-ease) both;
+        }
+
+        /* Scroll-triggered blur-to-sharp spring reveal */
+        .ios-reveal {
+            opacity: 0;
+            transform: translateY(26px) scale(0.97);
+            filter: blur(6px);
+            transition: opacity 0.72s var(--ios-ease),
+                        transform 0.72s var(--ios-ease),
+                        filter 0.72s var(--ios-ease);
+            will-change: transform, opacity, filter;
+        }
+        .ios-reveal.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* visionOS specular glass spotlight on hover */
+        .ios-spotlight {
+            position: relative;
+        }
+        .ios-spotlight .spotlight-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: inherit;
+            z-index: 0;
+        }
+        .ios-spotlight .spotlight-layer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s var(--ios-ease);
+            background: radial-gradient(
+                280px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(249, 115, 22, 0.10),
+                transparent 70%
+            );
+        }
+        .dark .ios-spotlight .spotlight-layer::before {
+            background: radial-gradient(
+                280px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 255, 255, 0.09),
+                transparent 70%
+            );
+        }
+        .ios-spotlight:hover .spotlight-layer::before {
+            opacity: 1;
+        }
+        .ios-spotlight > *:not(.spotlight-layer) {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile Bottom Tab Bar active spring */
+        @keyframes tabBounce {
+            0% { transform: scale(1); }
+            35% { transform: scale(0.84); }
+            70% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .mobile-tab.bouncing i {
+            animation: tabBounce 0.42s var(--ios-spring);
+        }
+        .mobile-tab {
+            transition: color 0.25s ease, transform 0.25s var(--ios-spring);
+        }
+        .mobile-tab.active-tab {
+            color: #f97316;
+        }
+        .dark .mobile-tab.active-tab {
+            color: #fb923c;
         }
 
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .gallery-item { transform: translateZ(0); transition: opacity 0.4s ease, transform 0.4s ease; }
-        .gallery-item img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        .gallery-item:hover img { transform: scale(1.04); }
+        .gallery-item img { transition: transform 0.65s var(--ios-snappy), filter 0.6s var(--ios-snappy); }
+        .gallery-item:hover img { transform: scale(1.045); }
         .dark .gallery-item img { filter: brightness(0.9); }
-        .dark .gallery-item:hover img { filter: brightness(1.1); }
+        .dark .gallery-item:hover img { filter: brightness(1.08); }
 
-        #lightbox { opacity: 0; visibility: hidden; transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s; }
+        /* Lightbox spring zoom */
+        #lightbox {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s var(--ios-ease), visibility 0.35s;
+        }
         #lightbox.active { opacity: 1; visibility: visible; }
-        #lightbox-img { transform: scale(0.95); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-        #lightbox.active #lightbox-img { transform: scale(1); }
+        #lightbox-img {
+            transform: scale(0.92);
+            opacity: 0;
+            transition: transform 0.45s var(--ios-spring), opacity 0.35s var(--ios-ease);
+        }
+        #lightbox.active #lightbox-img { transform: scale(1); opacity: 1; }
 
         body.modal-open { overflow: hidden; }
 
-        #ios-alert {
-            opacity: 0; visibility: hidden;
-            transform: scale(0.9) translate(-50%, -50%);
-            transform-origin: top left;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        /* iOS Alert Backdrop & Sheet Spring */
+        #ios-alert-backdrop {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s var(--ios-ease), visibility 0.35s;
         }
-        #ios-alert.active { opacity: 1; visibility: visible; transform: scale(1) translate(-50%, -50%); }
+        #ios-alert-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        #ios-alert {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -50%) scale(0.88);
+            transition: opacity 0.3s var(--ios-ease),
+                        transform 0.42s var(--ios-spring),
+                        visibility 0.3s;
+        }
+        #ios-alert.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        @keyframes checkPop {
+            0% { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+            65% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        #ios-alert.active .alert-check-icon {
+            animation: checkPop 0.55s var(--ios-spring) 0.1s both;
+        }
 
         /* --- Slot / Package selectable buttons (iOS segmented style) --- */
         .option-btn {
-            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.28s var(--ios-spring),
+                        background-color 0.25s ease,
+                        color 0.25s ease,
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
         }
         .option-btn:not(:disabled):hover { transform: translateY(-2px); }
-        .option-btn:not(:disabled):active { transform: scale(0.97); }
+        .option-btn:not(:disabled):active { transform: scale(0.96); }
         .option-btn.selected {
             background: #111827; color: #fff; border-color: #111827;
             box-shadow: 0 10px 30px -8px rgba(0,0,0,0.35);
@@ -180,35 +373,104 @@
         .option-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .option-btn:disabled .slot-time { text-decoration: line-through; }
 
+        /* Staggered pop-in for dynamically generated time slots */
+        @keyframes slotPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.93); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .slot-btn {
+            animation: slotPop 0.4s var(--ios-spring) both;
+        }
+
+        /* Tactile pop for stepper counts & cart total */
+        @keyframes qtyPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.32); }
+            100% { transform: scale(1); }
+        }
+        .qty-pop {
+            display: inline-block;
+            animation: qtyPop 0.28s var(--ios-spring);
+        }
+        .pkg-step {
+            transition: transform 0.22s var(--ios-spring), opacity 0.2s ease, background-color 0.2s ease;
+        }
+        .pkg-step:not(:disabled):active {
+            transform: scale(0.84);
+        }
+
+        /* Smooth sliding drawer for Booking Summary */
+        .ios-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.42s var(--ios-ease), opacity 0.35s var(--ios-ease);
+        }
+        .ios-drawer.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .ios-drawer > div {
+            overflow: hidden;
+        }
+
         /* --- FAQ accordion --- */
         .faq-answer {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: grid-template-rows 0.36s var(--ios-ease);
         }
         .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+        .faq-icon {
+            transition: transform 0.38s var(--ios-spring);
+        }
         .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+        /* Subtle breathing ambient glow inside booking card */
+        @keyframes ambientFloat {
+            0%, 100% { transform: translate(33%, -50%) scale(1); }
+            50% { transform: translate(28%, -44%) scale(1.08); }
+        }
+        .ambient-orb {
+            animation: ambientFloat 9s ease-in-out infinite;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .ios-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-ios-light dark:bg-ios-dark text-gray-900 dark:text-gray-100 transition-colors duration-500 pb-24 md:pb-0">
 
     <!-- Floating Glass Navigation (Desktop) -->
-    <nav class="hidden md:flex fixed top-4 left-1/2 transform -translate-x-1/2 w-[95%] max-w-7xl z-40 glass-nav rounded-full px-6 py-3 shadow-soft dark:shadow-glow justify-between items-center transition-all duration-300">
-        <a href="#" class="text-xl font-semibold tracking-tight flex items-center gap-2">
-            <img src="assets/cityfox.png.jpeg" alt="CityFox" class="h-12 w-auto object-contain rounded-xl bg-white px-1.5 py-1">
+    <nav id="desktop-nav" class="hidden md:flex fixed top-4 left-1/2 transform -translate-x-1/2 w-[95%] max-w-7xl z-40 glass-nav rounded-full px-6 py-3 shadow-soft dark:shadow-glow justify-between items-center">
+        <a href="#" class="text-xl font-semibold tracking-tight flex items-center gap-2 group">
+            <img src="assets/cityfox.png.jpeg" alt="CityFox" class="h-12 w-auto object-contain rounded-xl bg-white px-1.5 py-1 transition-transform duration-300 group-hover:scale-105">
             CityFox
         </a>
-        <div class="flex items-center space-x-8 text-sm font-medium">
-            <a href="#explore" class="hover:text-gray-500 dark:hover:text-gray-400 transition-colors">Explore Studio</a>
-            <a href="#about" class="hover:text-gray-500 dark:hover:text-gray-400 transition-colors">About</a>
-            <a href="#services" class="hover:text-gray-500 dark:hover:text-gray-400 transition-colors">Services</a>
+        <div id="desktop-nav-links" class="relative flex items-center space-x-2 text-sm font-medium">
+            <span id="nav-pill" class="pointer-events-none absolute top-1/2 -translate-y-1/2 h-9 rounded-full bg-gray-900/10 dark:bg-white/15 backdrop-blur-md opacity-0"></span>
+            <a href="#explore" data-section="explore" class="nav-link relative z-10 px-4 py-2 rounded-full hover:text-gray-900 dark:hover:text-white transition-colors">Explore Studio</a>
+            <a href="#about" data-section="about" class="nav-link relative z-10 px-4 py-2 rounded-full hover:text-gray-900 dark:hover:text-white transition-colors">About</a>
+            <a href="#services" data-section="services" class="nav-link relative z-10 px-4 py-2 rounded-full hover:text-gray-900 dark:hover:text-white transition-colors">Services</a>
         </div>
         <div class="flex items-center gap-3">
-            <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle Dark Mode">
-                <i class="ph ph-moon text-lg dark:hidden"></i>
-                <i class="ph ph-sun text-lg hidden dark:block"></i>
+            <button id="theme-toggle" class="theme-icon-wrap rounded-full hover:bg-gray-200/80 dark:hover:bg-gray-700/80 active:scale-90 transition-all" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon text-lg icon-moon"></i>
+                <i class="ph ph-sun text-lg icon-sun"></i>
             </button>
-            <a href="#contact" class="bg-gray-900 text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-full text-sm font-medium hover:scale-105 transition-transform duration-300">
+            <a href="#contact" class="bg-gray-900 text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-full text-sm font-medium hover:scale-105 active:scale-95 transition-transform duration-300">
                 Book Session
             </a>
         </div>
@@ -221,32 +483,32 @@
             CityFox
         </a>
         <div class="flex items-center gap-2">
-            <a href="#contact" class="bg-gray-900 text-white dark:bg-white dark:text-black px-4 py-2 rounded-full text-sm font-medium hover:scale-105 transition-transform duration-300 flex items-center gap-1.5">
+            <a href="#contact" class="bg-gray-900 text-white dark:bg-white dark:text-black px-4 py-2 rounded-full text-sm font-medium hover:scale-105 active:scale-95 transition-transform duration-300 flex items-center gap-1.5">
                 <i class="ph ph-calendar-plus text-base"></i>
                 Book Slot
             </a>
-            <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="Toggle Dark Mode">
-                <i class="ph ph-moon text-lg dark:hidden"></i>
-                <i class="ph ph-sun text-lg hidden dark:block"></i>
+            <button id="theme-toggle-mobile" class="theme-icon-wrap rounded-full hover:bg-gray-200/80 dark:hover:bg-gray-700/80 active:scale-90 transition-all" aria-label="Toggle Dark Mode">
+                <i class="ph ph-moon text-lg icon-moon"></i>
+                <i class="ph ph-sun text-lg icon-sun"></i>
             </button>
         </div>
     </nav>
 
     <!-- Mobile Bottom Tab Bar -->
     <nav class="md:hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 w-[90%] z-40 glass-nav rounded-3xl px-6 py-3 shadow-soft dark:shadow-glow flex justify-between items-center">
-        <a href="#explore" class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+        <a href="#explore" data-section="explore" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
             <i class="ph ph-squares-four text-2xl"></i>
             <span class="text-[10px] font-medium">Explore</span>
         </a>
-        <a href="#about" class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+        <a href="#about" data-section="about" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
             <i class="ph ph-info text-2xl"></i>
             <span class="text-[10px] font-medium">About</span>
         </a>
-        <a href="#services" class="flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+        <a href="#services" data-section="services" class="mobile-tab flex flex-col items-center gap-1 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
             <i class="ph ph-camera text-2xl"></i>
             <span class="text-[10px] font-medium">Services</span>
         </a>
-        <a href="#contact" class="flex flex-col items-center gap-1 text-blue-500 dark:text-blue-400 transition-colors">
+        <a href="#contact" data-section="contact" class="mobile-tab flex flex-col items-center gap-1 text-blue-500 dark:text-blue-400">
             <i class="ph ph-calendar-plus text-2xl"></i>
             <span class="text-[10px] font-medium">Book</span>
         </a>
@@ -255,36 +517,36 @@
     <!-- Explore Studio Section -->
     <main id="explore" class="max-w-7xl mx-auto px-6 pt-28 md:pt-36 mb-32 scroll-mt-32">
         <div class="text-center mb-12 flex flex-col items-center">
-            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Explore Studio</h1>
+            <h1 class="ios-hero-enter text-4xl md:text-6xl font-bold tracking-tight mb-8">Explore Studio</h1>
 
             <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
-                <div class="relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portraits Collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="ios-hero-enter relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-500" style="animation-delay: 90ms;">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portraits Collection" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
-                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20">
+                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20 transition-transform duration-500 group-hover:-translate-y-0.5">
                         <span class="font-semibold text-white">Portraits</span>
-                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white">
-                            <i class="ph ph-arrow-right text-sm"></i>
+                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white transition-transform duration-300 group-hover:scale-110">
+                            <i class="ph ph-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-0.5"></i>
                         </div>
                     </div>
                 </div>
-                <div class="relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm">
-                    <img src="assets/personalbranding.jpg" alt="Personal Branding Collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="ios-hero-enter relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-500" style="animation-delay: 180ms;">
+                    <img src="assets/personalbranding.jpg" alt="Personal Branding Collection" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
-                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20">
+                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20 transition-transform duration-500 group-hover:-translate-y-0.5">
                         <span class="font-semibold text-white">Personal Branding</span>
-                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white">
-                            <i class="ph ph-arrow-right text-sm"></i>
+                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white transition-transform duration-300 group-hover:scale-110">
+                            <i class="ph ph-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-0.5"></i>
                         </div>
                     </div>
                 </div>
-                <div class="relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm">
-                    <img src="assets/image_commercial.JPG.jpeg" alt="Commercial Collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="ios-hero-enter relative h-48 md:h-64 rounded-[2rem] overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-500" style="animation-delay: 270ms;">
+                    <img src="assets/image_commercial.JPG.jpeg" alt="Commercial Collection" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
                     <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
-                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20">
+                    <div class="absolute bottom-4 left-4 right-4 glass-nav rounded-2xl p-4 flex justify-between items-center border border-white/20 transition-transform duration-500 group-hover:-translate-y-0.5">
                         <span class="font-semibold text-white">Commercial</span>
-                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white">
-                            <i class="ph ph-arrow-right text-sm"></i>
+                        <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center backdrop-blur-md text-white transition-transform duration-300 group-hover:scale-110">
+                            <i class="ph ph-arrow-right text-sm transition-transform duration-300 group-hover:translate-x-0.5"></i>
                         </div>
                     </div>
                 </div>
@@ -294,10 +556,10 @@
         <!-- Gallery: each container is its own 2-photo swiper with its own dots -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery">
             <!-- Swiper 1 -->
-            <div class="photo-swiper">
+            <div class="photo-swiper ios-reveal" style="transition-delay: 0ms;">
                 <div class="swiper-track no-scrollbar shadow-sm flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-[2rem]">
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="portraits" onclick="openLightbox(this)">
-                        <img src="assets/IMG_1.JPG.jpeg" loading="lazy">
+                        <img src="assets/IMG_1.JPG.jpeg" alt="Studio Portrait" class="w-full h-full object-cover block" loading="lazy">
                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
                     </div>
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="urban" onclick="openLightbox(this)">
@@ -309,7 +571,7 @@
             </div>
 
             <!-- Swiper 2 -->
-            <div class="photo-swiper">
+            <div class="photo-swiper ios-reveal" style="transition-delay: 80ms;">
                 <div class="swiper-track no-scrollbar shadow-sm flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-[2rem]">
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="nature" onclick="openLightbox(this)">
                         <img src="assets/IMG_3.JPG.jpeg" alt="Nature Landscape" class="w-full h-full object-cover block" loading="lazy">
@@ -324,10 +586,10 @@
             </div>
 
             <!-- Swiper 3 -->
-            <div class="photo-swiper">
+            <div class="photo-swiper ios-reveal" style="transition-delay: 160ms;">
                 <div class="swiper-track no-scrollbar shadow-sm flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-[2rem]">
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="urban" onclick="openLightbox(this)">
-                        <img src="assets/IMG_5.JPG.jpeg" loading="lazy">
+                        <img src="assets/IMG_5.JPG.jpeg" alt="Studio Set" class="w-full h-full object-cover block" loading="lazy">
                         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
                     </div>
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="nature" onclick="openLightbox(this)">
@@ -339,7 +601,7 @@
             </div>
 
             <!-- Swiper 4 -->
-            <div class="photo-swiper">
+            <div class="photo-swiper ios-reveal" style="transition-delay: 240ms;">
                 <div class="swiper-track no-scrollbar shadow-sm flex overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-[2rem]">
                     <div class="swiper-slide gallery-item relative shrink-0 w-full snap-center overflow-hidden cursor-zoom-in group bg-gray-200 dark:bg-gray-800 aspect-[4/5]" data-category="portraits" onclick="openLightbox(this)">
                         <img src="assets/IMG_7.JPG.jpeg" alt="Portrait Studio" class="w-full h-full object-cover block" loading="lazy">
@@ -358,13 +620,13 @@
     <!-- About Section -->
     <section id="about" class="max-w-7xl mx-auto px-6 mb-32 scroll-mt-32">
         <div class="flex flex-col lg:flex-row items-center gap-16">
-            <div class="flex-1 w-full relative">
-                <div class="aspect-square rounded-[3rem] overflow-hidden shadow-soft">
-                    <img src="assets/imagePhoto.png" alt="Photographer in studio" class="w-full h-full object-cover">
+            <div class="flex-1 w-full relative ios-reveal">
+                <div class="aspect-square rounded-[3rem] overflow-hidden shadow-soft group">
+                    <img src="assets/imagePhoto.png" alt="Photographer in studio" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                 </div>
                 <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gray-200/50 dark:bg-gray-800/50 backdrop-blur-2xl rounded-full border border-white/40 dark:border-gray-700/40 -z-10"></div>
             </div>
-            <div class="flex-1 space-y-8">
+            <div class="flex-1 space-y-8 ios-reveal" style="transition-delay: 120ms;">
                 <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Focusing on what<br>truly matters.</h2>
                 <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
                     Based in the City of Coimbatore, CityFox Content Studio is dedicated to capturing life's purest moments through a modern, minimalist lens. We believe that true beauty lies in simplicity and authenticity.
@@ -374,11 +636,11 @@
                 </p>
                 <div class="grid grid-cols-2 gap-8 pt-4">
                     <div>
-                        <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-1">50+</h4>
+                        <h4 class="stat-counter text-3xl font-bold text-gray-900 dark:text-white mb-1" data-count="50" data-suffix="+">50+</h4>
                         <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Our Clients</p>
                     </div>
                     <div>
-                        <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-1">100+</h4>
+                        <h4 class="stat-counter text-3xl font-bold text-gray-900 dark:text-white mb-1" data-count="100" data-suffix="+">100+</h4>
                         <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Projects Delivered</p>
                     </div>
                 </div>
@@ -388,14 +650,15 @@
 
     <!-- Services Section -->
     <section id="services" class="max-w-7xl mx-auto px-6 mb-32 scroll-mt-32">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16 ios-reveal">
             <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Our Services</h2>
             <p class="text-gray-600 dark:text-gray-400 mt-4 max-w-xl mx-auto">Tailored photographic experiences designed with precision.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] flex flex-col items-start border border-gray-100 dark:border-gray-800">
-                <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6">
+            <div class="ios-reveal ios-spotlight bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] flex flex-col items-start border border-gray-100 dark:border-gray-800 group" style="transition-delay: 0ms;">
+                <div class="spotlight-layer"></div>
+                <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110">
                     <i class="ph ph-user-focus text-2xl text-gray-900 dark:text-white"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">Portrait Photography</h3>
@@ -403,11 +666,12 @@
                     Personalized editorial and professional portraits focused on authentic expressions and striking lighting.
                 </p>
                 <a href="#contact" class="text-sm font-semibold hover:opacity-70 transition-opacity flex items-center gap-1">
-                    Book session <i class="ph ph-arrow-right"></i>
+                    Book session <i class="ph ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                 </a>
             </div>
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] md:-translate-y-4 md:hover:-translate-y-6 flex flex-col items-start border-2 border-orange-500 ring-4 ring-orange-500/15">
-                <div class="w-14 h-14 rounded-full bg-orange-500/10 flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400">
+            <div class="ios-reveal ios-spotlight bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] md:-translate-y-4 md:hover:-translate-y-6 flex flex-col items-start border-2 border-orange-500 ring-4 ring-orange-500/15 group" style="transition-delay: 100ms;">
+                <div class="spotlight-layer"></div>
+                <div class="w-14 h-14 rounded-full bg-orange-500/10 flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400 transition-transform duration-500 group-hover:scale-110">
                     <i class="ph ph-buildings text-2xl"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">Commercial & Urban</h3>
@@ -415,11 +679,12 @@
                     High-end architectural, product, and brand storytelling designed to elevate your visual identity.
                 </p>
                 <a href="#contact" class="text-sm font-semibold hover:opacity-70 transition-opacity flex items-center gap-1">
-                    Book session <i class="ph ph-arrow-right"></i>
+                    Book session <i class="ph ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                 </a>
             </div>
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] flex flex-col items-start border border-gray-100 dark:border-gray-800">
-                <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6">
+            <div class="ios-reveal ios-spotlight bg-white dark:bg-ios-cardDark rounded-[2.5rem] p-10 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] flex flex-col items-start border border-gray-100 dark:border-gray-800 group" style="transition-delay: 200ms;">
+                <div class="spotlight-layer"></div>
+                <div class="w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110">
                     <i class="ph ph-camera text-2xl text-gray-900 dark:text-white"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-3">Event Coverage</h3>
@@ -427,7 +692,7 @@
                     Discreet, documentary-style photography for exclusive events, ensuring no vital moment is missed.
                 </p>
                 <a href="#contact" class="text-sm font-semibold hover:opacity-70 transition-opacity flex items-center gap-1">
-                    Book session <i class="ph ph-arrow-right"></i>
+                    Book session <i class="ph ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                 </a>
             </div>
         </div>
@@ -436,7 +701,7 @@
     <!-- Book a Session Section (plans on top, form below) -->
     <section id="contact" class="max-w-7xl mx-auto px-6 mb-16 scroll-mt-32">
         <!-- Studio Rental Packages (iOS pricing cards) -->
-        <div class="text-center mb-12">
+        <div class="text-center mb-12 ios-reveal">
             <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-500 dark:text-blue-400 bg-blue-500/10 px-4 py-1.5 rounded-full mb-5">
                 <i class="ph ph-tag"></i> Studio Rental
             </span>
@@ -449,7 +714,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- First Frame -->
-            <div class="relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col border-2 border-orange-500">
+            <div class="ios-reveal ios-spotlight relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col border-2 border-orange-500" style="transition-delay: 0ms;">
+                <div class="spotlight-layer"></div>
                 <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
                     &#9889; First Frame
                 </span>
@@ -465,13 +731,14 @@
                     <span class="text-3xl font-bold tracking-tight">&#8377;699</span>
                 </div>
                 <p class="text-xs text-gray-400 dark:text-gray-500 mb-5">&#8377;699 / hour</p>
-                <button type="button" data-pkg="quick" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-colors text-sm">
+                <button type="button" data-pkg="quick" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-95 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-all text-sm">
                     Select
                 </button>
             </div>
 
             <!-- Creator Pack (Most Popular) -->
-            <div class="relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col border-2 border-orange-500">
+            <div class="ios-reveal ios-spotlight relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col border-2 border-orange-500" style="transition-delay: 80ms;">
+                <div class="spotlight-layer"></div>
                 <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
                     &#11088; Most Popular
                 </span>
@@ -487,13 +754,14 @@
                     <span class="text-3xl font-bold tracking-tight">&#8377;1,799</span>
                 </div>
                 <p class="text-xs text-gray-400 dark:text-gray-500 mb-5">&#8377;599.67 / hour</p>
-                <button type="button" data-pkg="creator" class="plan-select-btn mt-auto w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-2xl transition-colors text-sm">
+                <button type="button" data-pkg="creator" class="plan-select-btn mt-auto w-full text-center bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-semibold py-3 rounded-2xl transition-all text-sm">
                     Select
                 </button>
             </div>
 
             <!-- Half-Day (Best Deal) -->
-            <div class="relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col border-2 border-orange-500">
+            <div class="ios-reveal ios-spotlight relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col border-2 border-orange-500" style="transition-delay: 160ms;">
+                <div class="spotlight-layer"></div>
                 <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
                     &#128293; Best Deal
                 </span>
@@ -509,13 +777,14 @@
                     <span class="text-3xl font-bold tracking-tight">&#8377;3,499</span>
                 </div>
                 <p class="text-xs text-gray-400 dark:text-gray-500 mb-5">&#8377;583.17 / hour</p>
-                <button type="button" data-pkg="halfday" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-colors text-sm">
+                <button type="button" data-pkg="halfday" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-95 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-all text-sm">
                     Select
                 </button>
             </div>
 
             <!-- Full-Day (Maximum Savings) -->
-            <div class="relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col border-2 border-orange-500">
+            <div class="ios-reveal ios-spotlight relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col border-2 border-orange-500" style="transition-delay: 240ms;">
+                <div class="spotlight-layer"></div>
                 <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
                     &#128081; Max Savings
                 </span>
@@ -531,7 +800,7 @@
                     <span class="text-3xl font-bold tracking-tight">&#8377;6,799</span>
                 </div>
                 <p class="text-xs text-gray-400 dark:text-gray-500 mb-5">&#8377;566.58 / hour</p>
-                <button type="button" data-pkg="fullday" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-colors text-sm">
+                <button type="button" data-pkg="fullday" class="plan-select-btn mt-auto w-full text-center bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-95 text-gray-900 dark:text-white font-semibold py-3 rounded-2xl transition-all text-sm">
                     Select
                 </button>
             </div>
@@ -541,8 +810,8 @@
             Studio open 9:00 AM &ndash; 9:00 PM &middot; 12 hrs daily capacity. All figures are projections. Final availability is confirmed on booking.
         </p>
 
-        <div class="max-w-4xl mx-auto bg-white dark:bg-ios-cardDark rounded-[3rem] p-8 md:p-12 shadow-soft transition-colors duration-500 border border-gray-100 dark:border-gray-800 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="ios-reveal max-w-4xl mx-auto bg-white dark:bg-ios-cardDark rounded-[3rem] p-8 md:p-12 shadow-soft transition-colors duration-500 border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+            <div class="ambient-orb absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="text-center mb-10 relative z-10">
                 <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Book a Slot</h2>
@@ -613,7 +882,11 @@
                             </div>
                         </div>
                     </div>
-                    <p id="cart-hours" class="hidden text-sm font-semibold text-center bg-gray-50 dark:bg-gray-900/60 rounded-xl py-2.5"></p>
+                    <div id="cart-hours-drawer" class="ios-drawer">
+                        <div>
+                            <p id="cart-hours" class="text-sm font-semibold text-center bg-gray-50 dark:bg-gray-900/60 rounded-xl py-2.5 mt-1"></p>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- STEP 2: Preferred Date -->
@@ -641,24 +914,28 @@
                     </p>
                 </div>
 
-                <!-- Booking Summary -->
-                <div id="booking-summary" class="hidden bg-gray-50 dark:bg-gray-900/60 rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-3">Your Booking</p>
-                    <div class="flex items-center justify-between text-sm mb-2">
-                        <span class="text-gray-500 dark:text-gray-400">Package</span>
-                        <span id="sum-pkg" class="font-semibold">&mdash;</span>
-                    </div>
-                    <div class="flex items-center justify-between text-sm mb-2">
-                        <span class="text-gray-500 dark:text-gray-400">Date</span>
-                        <span id="sum-date" class="font-semibold">&mdash;</span>
-                    </div>
-                    <div class="flex items-center justify-between text-sm mb-2">
-                        <span class="text-gray-500 dark:text-gray-400">Slot</span>
-                        <span id="sum-slot" class="font-semibold">&mdash;</span>
-                    </div>
-                    <div class="flex items-center justify-between text-base pt-3 mt-3 border-t border-gray-200 dark:border-gray-700">
-                        <span class="font-semibold">Total</span>
-                        <span id="sum-total" class="font-bold">&mdash;</span>
+                <!-- Booking Summary (Smooth iOS Drawer) -->
+                <div id="booking-summary" class="ios-drawer">
+                    <div>
+                        <div class="bg-gray-50 dark:bg-gray-900/60 rounded-2xl p-5 border border-gray-100 dark:border-gray-800">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-3">Your Booking</p>
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-gray-500 dark:text-gray-400">Package</span>
+                                <span id="sum-pkg" class="font-semibold">&mdash;</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-gray-500 dark:text-gray-400">Date</span>
+                                <span id="sum-date" class="font-semibold">&mdash;</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-gray-500 dark:text-gray-400">Slot</span>
+                                <span id="sum-slot" class="font-semibold">&mdash;</span>
+                            </div>
+                            <div class="flex items-center justify-between text-base pt-3 mt-3 border-t border-gray-200 dark:border-gray-700">
+                                <span class="font-semibold">Total</span>
+                                <span id="sum-total" class="font-bold">&mdash;</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -680,17 +957,17 @@
 
     <!-- FAQ Section -->
     <section id="faq" class="max-w-4xl mx-auto px-6 mb-32 scroll-mt-32">
-        <div class="text-center mb-12">
+        <div class="text-center mb-12 ios-reveal">
             <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Frequently Asked</h2>
             <p class="text-gray-500 dark:text-gray-400 mt-4">Everything you need to know before booking the studio.</p>
         </div>
 
         <div class="space-y-4" id="faq-list">
             <!-- FAQ Item -->
-            <div class="faq-item bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300">
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 0ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6">
                     <span class="font-semibold text-base md:text-lg">What's included in a studio booking?</span>
-                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0 transition-transform duration-300"></i>
+                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0"></i>
                 </button>
                 <div class="faq-answer">
                     <div class="overflow-hidden">
@@ -702,10 +979,10 @@
             </div>
 
             <!-- FAQ Item -->
-            <div class="faq-item bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300">
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 60ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6">
                     <span class="font-semibold text-base md:text-lg">How do I confirm my booking?</span>
-                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0 transition-transform duration-300"></i>
+                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0"></i>
                 </button>
                 <div class="faq-answer">
                     <div class="overflow-hidden">
@@ -717,10 +994,10 @@
             </div>
 
             <!-- FAQ Item -->
-            <div class="faq-item bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300">
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 120ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6">
                     <span class="font-semibold text-base md:text-lg">Can I reschedule or cancel?</span>
-                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0 transition-transform duration-300"></i>
+                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0"></i>
                 </button>
                 <div class="faq-answer">
                     <div class="overflow-hidden">
@@ -732,10 +1009,10 @@
             </div>
 
             <!-- FAQ Item -->
-            <div class="faq-item bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300">
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 180ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6">
                     <span class="font-semibold text-base md:text-lg">What are the studio hours?</span>
-                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0 transition-transform duration-300"></i>
+                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0"></i>
                 </button>
                 <div class="faq-answer">
                     <div class="overflow-hidden">
@@ -747,10 +1024,10 @@
             </div>
 
             <!-- FAQ Item -->
-            <div class="faq-item bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300">
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 240ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6">
                     <span class="font-semibold text-base md:text-lg">Where is the studio located?</span>
-                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0 transition-transform duration-300"></i>
+                    <i class="ph ph-plus faq-icon text-xl text-orange-500 flex-shrink-0"></i>
                 </button>
                 <div class="faq-answer">
                     <div class="overflow-hidden">
@@ -765,12 +1042,12 @@
 
     <!-- Find Us / Map Section (iOS Maps-style card) -->
     <section id="location" class="max-w-5xl mx-auto px-6 mb-32 scroll-mt-32">
-        <div class="text-center mb-10">
+        <div class="text-center mb-10 ios-reveal">
             <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Find Us</h2>
             <p class="text-gray-600 dark:text-gray-400 mt-4 max-w-xl mx-auto">Visit our studio in the heart of Coimbatore.</p>
         </div>
 
-        <div class="relative rounded-[2.5rem] overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800 bg-white dark:bg-ios-cardDark">
+        <div class="ios-reveal relative rounded-[2.5rem] overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800 bg-white dark:bg-ios-cardDark">
             <!-- Map -->
             <iframe
                 title="CityFox Studio location on Google Maps"
@@ -791,7 +1068,7 @@
             </div>
 
             <!-- Directions button -->
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Cityfox%20Content%20Studio%20%26%20Digital%20Marketing%2C%20Avinashi%20Rd%2C%20Peelamedu%2C%20Coimbatore" target="_blank" rel="noopener" class="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-gray-900 text-white dark:bg-white dark:text-black px-5 py-3 rounded-full font-semibold text-sm shadow-lg hover:scale-105 transition-transform duration-300">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Cityfox%20Content%20Studio%20%26%20Digital%20Marketing%2C%20Avinashi%20Rd%2C%20Peelamedu%2C%20Coimbatore" target="_blank" rel="noopener" class="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-gray-900 text-white dark:bg-white dark:text-black px-5 py-3 rounded-full font-semibold text-sm shadow-lg hover:scale-105 active:scale-95 transition-transform duration-300">
                 <i class="ph ph-navigation-arrow-fill"></i> Get Directions
             </a>
         </div>
@@ -799,14 +1076,14 @@
 
     <!-- Reviews Section -->
     <section id="reviews" class="max-w-7xl mx-auto px-6 mb-32 scroll-mt-32">
-        <div class="text-center mb-14">
+        <div class="text-center mb-14 ios-reveal">
             <h2 class="text-4xl md:text-5xl font-bold tracking-tight">What Our Clients Say</h2>
             <p class="text-gray-600 dark:text-gray-400 mt-4 max-w-xl mx-auto">Real words from creators, brands and teams who've shot with us.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Review 1 -->
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col">
+            <div class="ios-reveal bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 dark:border-gray-800 flex flex-col" style="transition-delay: 0ms;">
                 <div class="flex gap-0.5 text-orange-500 mb-4">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
                 </div>
@@ -820,7 +1097,7 @@
                 </div>
             </div>
             <!-- Review 2 -->
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col">
+            <div class="ios-reveal bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 dark:border-gray-800 flex flex-col" style="transition-delay: 100ms;">
                 <div class="flex gap-0.5 text-orange-500 mb-4">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
@@ -834,7 +1111,7 @@
                 </div>
             </div>
             <!-- Review 3 -->
-            <div class="bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col">
+            <div class="ios-reveal bg-white dark:bg-ios-cardDark rounded-[2rem] p-8 shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 dark:border-gray-800 flex flex-col" style="transition-delay: 200ms;">
                 <div class="flex gap-0.5 text-orange-500 mb-4">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
                 </div>
@@ -852,25 +1129,25 @@
 
     <!-- Let's Talk Footer -->
     <footer class="max-w-7xl mx-auto px-6 mb-32 md:mb-16 scroll-mt-32">
-        <div class="bg-white dark:bg-ios-cardDark rounded-[3rem] p-10 md:p-16 shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row items-center justify-between gap-12">
+        <div class="ios-reveal bg-white dark:bg-ios-cardDark rounded-[3rem] p-10 md:p-16 shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row items-center justify-between gap-12">
             <div class="flex-1 text-center md:text-left max-w-xl">
                 <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 text-gray-900 dark:text-white">Let's Talk.</h2>
                 <p class="text-gray-500 dark:text-gray-400 mb-8 text-lg leading-relaxed">
                     Ready to bring your vision to life? Reach out to discuss your next project or inquire about rates.
                 </p>
-                <a href="mailto:cityfoxmedia2026@gmail.com" class="inline-flex items-center justify-center bg-gray-900 text-white dark:bg-white dark:text-black px-8 py-3.5 rounded-full font-semibold text-sm hover:scale-105 transition-transform duration-300 shadow-md">
+                <a href="mailto:cityfoxmedia2026@gmail.com" class="inline-flex items-center justify-center bg-gray-900 text-white dark:bg-white dark:text-black px-8 py-3.5 rounded-full font-semibold text-sm hover:scale-105 active:scale-95 transition-transform duration-300 shadow-md">
                    cityfoxmedia2026@gmail.com
                 </a>
             </div>
             <div class="flex flex-col items-center justify-center md:border-l border-gray-200 dark:border-gray-800 md:pl-12 gap-8 w-full md:w-auto">
                 <div class="flex gap-4">
-                    <a href="https://www.instagram.com/cityfox.media?obrf=MXVlYWtoNmdzeWE4Yw%3D%3D&utm_source=qr" aria-label="Instagram" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-gray-300">
+                    <a href="https://www.instagram.com/cityfox.media?obrf=MXVlYWtoNmdzeWE4Yw%3D%3D&utm_source=qr" aria-label="Instagram" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-110 active:scale-95 transition-all text-gray-700 dark:text-gray-300">
                         <i class="ph ph-instagram-logo text-2xl"></i>
                     </a>
-                    <a href="https://www.linkedin.com/company/cityfox-media/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-gray-300">
+                    <a href="https://www.linkedin.com/company/cityfox-media/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-110 active:scale-95 transition-all text-gray-700 dark:text-gray-300">
                         <i class="ph ph-linkedin-logo text-2xl"></i>
                     </a>
-                    <a href="https://wa.me/9344067723" target="_blank" aria-label="WhatsApp" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-gray-300">
+                    <a href="https://wa.me/9344067723" target="_blank" aria-label="WhatsApp" class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-900 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-110 active:scale-95 transition-all text-gray-700 dark:text-gray-300">
                         <i class="ph ph-whatsapp-logo text-2xl"></i>
                     </a>
                 </div>
@@ -879,9 +1156,12 @@
         </div>
     </footer>
 
+    <!-- iOS Alert Backdrop Scrim -->
+    <div id="ios-alert-backdrop" class="fixed inset-0 z-[55] bg-black/35 backdrop-blur-sm" onclick="closeAlert()"></div>
+
     <!-- Custom iOS Alert Modal -->
     <div id="ios-alert" class="fixed top-1/2 left-1/2 z-[60] w-[85%] max-w-sm glass-nav rounded-[2rem] p-6 shadow-2xl flex flex-col items-center text-center">
-        <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-4 text-green-600 dark:text-green-400">
+        <div class="alert-check-icon w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-4 text-green-600 dark:text-green-400">
             <i class="ph ph-check-circle text-4xl"></i>
         </div>
         <h3 class="text-xl font-bold mb-2">Booking Confirmed</h3>
@@ -904,14 +1184,14 @@
                 <span id="conf-total" class="font-bold text-right">&mdash;</span>
             </div>
         </div>
-        <button onclick="closeAlert()" class="w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold py-3 rounded-xl transition-colors">
+        <button onclick="closeAlert()" class="w-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-95 text-gray-900 dark:text-white font-semibold py-3 rounded-xl transition-all">
             Done
         </button>
     </div>
 
     <!-- Lightbox Modal -->
     <div id="lightbox" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md cursor-zoom-out" onclick="closeLightbox()">
-        <button class="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-xl transition-colors z-50 cursor-pointer" onclick="closeLightbox(event)">
+        <button class="absolute top-6 right-6 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 active:scale-90 text-white backdrop-blur-xl transition-all z-50 cursor-pointer" onclick="closeLightbox(event)">
             <i class="ph ph-x text-2xl"></i>
         </button>
         <img id="lightbox-img" src="" alt="Fullscreen Image" class="max-w-[95%] max-h-[95vh] object-contain rounded-xl shadow-2xl" onclick="event.stopPropagation()">
@@ -936,24 +1216,13 @@
         });
 
         // ====== SET YOUR STUDIO WHATSAPP NUMBER HERE ======
-        // Full international format, digits only (country code + number, no +, spaces or dashes).
-        // Example for India: '919344067723'  (91 = country code)
         const STUDIO_WHATSAPP = '919344067723';
 
         // ====== PRIVATE EMAIL ON SUBMIT (Web3Forms) ======
-        // Free account at https://web3forms.com → create an access key, set the
-        // destination email there (stays private, customer never sees it), paste key below.
-        // Leave as-is to disable email; WhatsApp still works either way.
         const STUDIO_WEB3FORMS_KEY = 'd046dc1d-c477-4a15-8b50-60106faafb01';
-        // ==================================================
 
-        // ====== SALESFORCE WEB-TO-LEAD (creates a Lead in your org on submit) ======
-        // Your Salesforce Org ID. The booking posts to Salesforce's public
-        // Web-to-Lead endpoint, which inserts a Lead and fires your existing
-        // insert trigger. Standard fields only, no custom-field setup needed.
-        // Leave blank to disable; WhatsApp and email still work either way.
+        // ====== SALESFORCE WEB-TO-LEAD ======
         const STUDIO_SF_OID = '00Dfj00000ZvhFN';
-        // ==========================================================================
 
         // --- Slot Booking Feature ---
         const STUDIO_START = 9;   // 9:00 AM
@@ -968,18 +1237,25 @@
 
         const state = { cart: { quick: 0, creator: 0, halfday: 0, fullday: 0 }, date: null, start: null };
 
-        const dateInput    = document.getElementById('date');
-        const slotWrap      = document.getElementById('slot-options');
-        const slotHint      = document.getElementById('slot-hint');
-        const summaryBox    = document.getElementById('booking-summary');
-        const cartHoursEl   = document.getElementById('cart-hours');
+        const dateInput        = document.getElementById('date');
+        const slotWrap         = document.getElementById('slot-options');
+        const slotHint         = document.getElementById('slot-hint');
+        const summaryBox       = document.getElementById('booking-summary');
+        const cartHoursEl      = document.getElementById('cart-hours');
+        const cartHoursDrawer  = document.getElementById('cart-hours-drawer');
 
-        // Local YYYY-MM-DD (avoids UTC off-by-one that could expose yesterday late at night)
+        function triggerPop(el) {
+            if (!el) return;
+            el.classList.remove('qty-pop');
+            void el.offsetWidth;
+            el.classList.add('qty-pop');
+        }
+
+        // Local YYYY-MM-DD
         function localISO(d) {
             return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         }
 
-        // Default date = today, min = today (no past dates selectable)
         const today = new Date();
         const iso = localISO(today);
         dateInput.min = iso;
@@ -1017,11 +1293,14 @@
             return cartEntries().map(function (e) { return e.p.name + ' ×' + e.qty; }).join(' + ');
         }
 
-        function renderCart() {
+        function renderCart(changedKey) {
             const h = totalHours();
             Object.keys(PACKAGES).forEach(function (k) {
                 const qty = state.cart[k];
-                document.querySelectorAll('.pkg-qty[data-pkg="' + k + '"]').forEach(function (el) { el.textContent = qty; });
+                document.querySelectorAll('.pkg-qty[data-pkg="' + k + '"]').forEach(function (el) {
+                    el.textContent = qty;
+                    if (k === changedKey) triggerPop(el);
+                });
                 document.querySelectorAll('.pkg-card[data-pkg="' + k + '"]').forEach(function (el) { el.classList.toggle('selected', qty > 0); });
                 document.querySelectorAll('.pkg-step[data-pkg="' + k + '"][data-step="-1"]').forEach(function (b) { b.disabled = qty === 0; });
                 document.querySelectorAll('.pkg-step[data-pkg="' + k + '"][data-step="1"]').forEach(function (b) {
@@ -1032,10 +1311,11 @@
                 });
             });
             if (h > 0) {
-                cartHoursEl.classList.remove('hidden');
                 cartHoursEl.textContent = 'Total: ' + h + ' hour' + (h > 1 ? 's' : '') + '  ·  ' + inr(totalPrice());
+                cartHoursDrawer.classList.add('open');
+                if (changedKey) triggerPop(cartHoursEl);
             } else {
-                cartHoursEl.classList.add('hidden');
+                cartHoursDrawer.classList.remove('open');
             }
             renderStartTimes();
         }
@@ -1043,12 +1323,12 @@
         function changeQty(key, delta) {
             if (delta > 0) {
                 const max = PACKAGES[key].max || Infinity;
-                if ((state.cart[key] || 0) + delta > max) return;          // per-package cap (Full-Day = 1)
-                if (totalHours() + PACKAGES[key].duration > STUDIO_SPAN) return; // studio 12-hour day
+                if ((state.cart[key] || 0) + delta > max) return;
+                if (totalHours() + PACKAGES[key].duration > STUDIO_SPAN) return;
             }
             let next = Math.max(0, (state.cart[key] || 0) + delta);
             state.cart[key] = next;
-            renderCart();
+            renderCart(key);
         }
 
         function renderStartTimes() {
@@ -1087,18 +1367,18 @@
             slotHint.classList.remove('hidden');
             slotHint.textContent = 'Pick when your ' + h + '-hour session should start.';
 
-            // Grey out start times already passed when the chosen date is today
             const now = new Date();
             const localToday = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
             const isToday = state.date === localToday;
             const nowDecimal = now.getHours() + now.getMinutes() / 60;
 
-            starts.forEach(function (s) {
+            starts.forEach(function (s, idx) {
                 const label = fmtHour(s) + ' – ' + fmtHour(s + h);
                 const past = isToday && s < nowDecimal;
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.disabled = past;
+                btn.style.animationDelay = (idx * 35) + 'ms';
                 if (past) {
                     btn.className = 'option-btn slot-btn bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent flex items-center justify-between opacity-40 cursor-not-allowed';
                     btn.innerHTML =
@@ -1131,20 +1411,18 @@
                 document.getElementById('sum-date').textContent = prettyDate(state.date);
                 document.getElementById('sum-slot').textContent = state.start || '9:00 AM – 9:00 PM (Full Day)';
                 document.getElementById('sum-total').textContent = inr(totalPrice());
-                summaryBox.classList.remove('hidden');
+                summaryBox.classList.add('open');
             } else {
-                summaryBox.classList.add('hidden');
+                summaryBox.classList.remove('open');
             }
         }
 
-        // Package quantity steppers (inside the form)
         document.querySelectorAll('.pkg-step').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 changeQty(btn.dataset.pkg, parseInt(btn.dataset.step, 10));
             });
         });
 
-        // Pricing-card "Select" buttons → add that package to the cart, then scroll to the form
         document.querySelectorAll('.plan-select-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
                 changeQty(btn.dataset.pkg, 1);
@@ -1154,8 +1432,7 @@
 
         dateInput.addEventListener('change', function () {
             const todayISO = localISO(new Date());
-            if (dateInput.min !== todayISO) dateInput.min = todayISO; // keep min fresh past midnight
-            // Reject a past date (e.g. typed manually) and snap back to today
+            if (dateInput.min !== todayISO) dateInput.min = todayISO;
             if (dateInput.value && dateInput.value < todayISO) {
                 dateInput.value = todayISO;
             }
@@ -1166,6 +1443,7 @@
         // --- Form Submission ---
         const bookingForm = document.getElementById('booking-form');
         const iosAlert = document.getElementById('ios-alert');
+        const iosAlertBackdrop = document.getElementById('ios-alert-backdrop');
 
         bookingForm.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -1186,8 +1464,6 @@
             const totalText = inr(totalPrice());
             const confPkgText = pkgText + '  ·  ' + hoursText;
 
-            // 1) Send a private email copy to the studio FIRST (keepalive so it
-            //    completes even if opening WhatsApp navigates this tab on mobile).
             if (STUDIO_WEB3FORMS_KEY && STUDIO_WEB3FORMS_KEY.indexOf('YOUR_') === -1) {
                 fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
@@ -1214,14 +1490,9 @@
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
                     })
-                }).catch(function () { /* silent: WhatsApp still delivers the booking */ });
+                }).catch(function () {});
             }
 
-            // 1b) Create a Salesforce Lead via Web-to-Lead (fire-and-forget, like the
-            //     email above). mode:'no-cors' lets the cross-origin POST through; the
-            //     browser can't read Salesforce's reply, so success is assumed on a
-            //     completed request (same tradeoff as Web3Forms). The resulting Lead
-            //     insert fires your existing Salesforce trigger.
             if (STUDIO_SF_OID && STUDIO_SF_OID.indexOf('YOUR_') === -1) {
                 fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
                     method: 'POST',
@@ -1239,10 +1510,9 @@
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
                     })
-                }).catch(function () { /* silent: WhatsApp still delivers the booking */ });
+                }).catch(function () {});
             }
 
-            // 2) Open WhatsApp (synchronous — stays within the user gesture, avoids popup block)
             const message = encodeURIComponent(
                 '*New Slot Booking: CityFox Studio*\n\n' +
                 'Name: ' + name + '\n' +
@@ -1256,14 +1526,13 @@
             );
             window.open('https://wa.me/' + STUDIO_WHATSAPP + '?text=' + message, '_blank');
 
-            // 3) Show the confirmation screen
             document.getElementById('conf-pkg').textContent = confPkgText;
             document.getElementById('conf-date').textContent = dateText;
             document.getElementById('conf-slot').textContent = slotText;
             document.getElementById('conf-total').textContent = totalText;
+            iosAlertBackdrop.classList.add('active');
             iosAlert.classList.add('active');
 
-            // 4) Reset the form
             bookingForm.reset();
             state.cart = { quick: 0, creator: 0, halfday: 0, fullday: 0 };
             state.start = null;
@@ -1271,7 +1540,10 @@
             renderCart();
         });
 
-        function closeAlert() { iosAlert.classList.remove('active'); }
+        function closeAlert() {
+            iosAlert.classList.remove('active');
+            iosAlertBackdrop.classList.remove('active');
+        }
 
         // --- Lightbox ---
         const lightbox = document.getElementById('lightbox');
@@ -1290,10 +1562,13 @@
             setTimeout(() => { if (!lightbox.classList.contains('active')) lightboxImg.src = ''; }, 400);
         }
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+            if (e.key === 'Escape') {
+                if (lightbox.classList.contains('active')) closeLightbox();
+                if (iosAlert.classList.contains('active')) closeAlert();
+            }
         });
 
-        // --- Per-container photo swipers (each holds 2 photos + its own dots) ---
+        // --- Per-container photo swipers ---
         document.querySelectorAll('.photo-swiper').forEach(function (swiper) {
             const track = swiper.querySelector('.swiper-track');
             const dotsWrap = swiper.querySelector('.swiper-dots');
@@ -1340,15 +1615,142 @@
                 const item = btn.closest('.faq-item');
                 const isOpen = item.classList.contains('open');
 
-                // Close all (accordion: one open at a time)
                 document.querySelectorAll('.faq-item').forEach(function (other) {
                     other.classList.remove('open');
                 });
 
-                // Toggle this one
                 if (!isOpen) {
                     item.classList.add('open');
                 }
+            });
+        });
+
+        // ============================================================
+        // iOS-STYLE ANIMATIONS & MICRO-INTERACTIONS
+        // ============================================================
+
+        // 1. Scroll-triggered Blur-to-Sharp Spring Reveals
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+        document.querySelectorAll('.ios-reveal').forEach(function (el) {
+            revealObserver.observe(el);
+        });
+
+        // 2. Animated Stat Counters (About section: 50+, 100+)
+        const statObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.dataset.count, 10);
+                const suffix = el.dataset.suffix || '';
+                const duration = 1100;
+                const startTime = performance.now();
+
+                function tick(now) {
+                    const elapsed = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - elapsed, 3);
+                    el.textContent = Math.round(target * eased) + suffix;
+                    if (elapsed < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+                statObserver.unobserve(el);
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-counter').forEach(function (el) {
+            statObserver.observe(el);
+        });
+
+        // 3. Desktop Nav: Dynamic Island Scroll Condense + Sliding Segmented Pill
+        const desktopNav = document.getElementById('desktop-nav');
+        const navLinksWrap = document.getElementById('desktop-nav-links');
+        const navLinks = Array.from(document.querySelectorAll('#desktop-nav-links .nav-link'));
+        const navPill = document.getElementById('nav-pill');
+        let activeNavSection = 'explore';
+
+        function movePillTo(linkEl) {
+            if (!navPill || !linkEl) return;
+            navPill.style.left = linkEl.offsetLeft + 'px';
+            navPill.style.width = linkEl.offsetWidth + 'px';
+            navPill.style.opacity = '1';
+        }
+
+        function syncPillToActive() {
+            const activeLink = navLinks.find(function (l) { return l.dataset.section === activeNavSection; });
+            if (activeLink) {
+                movePillTo(activeLink);
+            } else if (navPill) {
+                navPill.style.opacity = '0';
+            }
+        }
+
+        navLinks.forEach(function (link) {
+            link.addEventListener('mouseenter', function () { movePillTo(link); });
+            link.addEventListener('click', function () {
+                activeNavSection = link.dataset.section;
+                movePillTo(link);
+            });
+        });
+
+        if (navLinksWrap) {
+            navLinksWrap.addEventListener('mouseleave', syncPillToActive);
+        }
+
+        window.addEventListener('resize', syncPillToActive);
+
+        window.addEventListener('scroll', function () {
+            if (desktopNav) {
+                desktopNav.classList.toggle('nav-scrolled', window.scrollY > 60);
+            }
+        }, { passive: true });
+
+        // 4. Active Section Tracking (Desktop Pill + Mobile Bottom Bar)
+        const mobileTabs = Array.from(document.querySelectorAll('.mobile-tab'));
+        const trackedSections = ['explore', 'about', 'services', 'contact']
+            .map(function (id) { return document.getElementById(id); })
+            .filter(Boolean);
+
+        const sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.id;
+                activeNavSection = id;
+                syncPillToActive();
+
+                mobileTabs.forEach(function (tab) {
+                    tab.classList.toggle('active-tab', tab.dataset.section === id);
+                });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        trackedSections.forEach(function (sec) { sectionObserver.observe(sec); });
+
+        // Spring bounce on mobile bottom tab tap
+        mobileTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                tab.classList.remove('bouncing');
+                void tab.offsetWidth;
+                tab.classList.add('bouncing');
+            });
+        });
+
+        // Position initial desktop pill once fonts/layout settle
+        window.addEventListener('load', syncPillToActive);
+        setTimeout(syncPillToActive, 120);
+
+        // 5. visionOS Specular Card Spotlight (Services & Pricing cards)
+        document.querySelectorAll('.ios-spotlight').forEach(function (card) {
+            card.addEventListener('mousemove', function (e) {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
             });
         });
     </script>
