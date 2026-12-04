@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -517,8 +517,49 @@
             background: #fff; color: #111827; border-color: #fff;
             box-shadow: 0 0 30px rgba(255,255,255,0.18);
         }
-        .option-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .option-btn:disabled .slot-time { text-decoration: line-through; }
+        .option-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        /* iOS-styled unavailable / past time slot */
+        .slot-btn.slot-past {
+            background: rgba(120, 120, 128, 0.08) !important;
+            border: 1.5px dashed rgba(120, 120, 128, 0.24) !important;
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none !important;
+        }
+        .dark .slot-btn.slot-past {
+            background: rgba(120, 120, 128, 0.14) !important;
+            border-color: rgba(152, 152, 157, 0.24) !important;
+        }
+        .slot-btn.slot-past .slot-time {
+            position: relative;
+            display: inline-block;
+            color: rgba(100, 100, 108, 0.78);
+            text-decoration: none;
+        }
+        .dark .slot-btn.slot-past .slot-time {
+            color: rgba(174, 174, 178, 0.65);
+        }
+        @keyframes iosStrikeDraw {
+            0% { transform: translateY(-50%) scaleX(0); }
+            100% { transform: translateY(-50%) scaleX(1); }
+        }
+        .slot-btn.slot-past .slot-time::after {
+            content: "";
+            position: absolute;
+            left: -3px;
+            right: -3px;
+            top: 50%;
+            height: 1.5px;
+            border-radius: 9999px;
+            background: rgba(120, 120, 128, 0.65);
+            transform-origin: left center;
+            transform: translateY(-50%) scaleX(1);
+            animation: iosStrikeDraw 0.38s var(--ios-ease) 0.12s both;
+        }
+        .dark .slot-btn.slot-past .slot-time::after {
+            background: rgba(174, 174, 178, 0.55);
+        }
 
         /* Staggered pop-in for dynamically generated time slots */
         @keyframes slotPop {
@@ -544,6 +585,50 @@
         }
         .pkg-step:not(:disabled):active {
             transform: scale(0.82);
+        }
+
+        /* Native iOS Toggle Switch (Manual Assistance) */
+        .ios-switch {
+            position: relative;
+            width: 52px;
+            height: 31px;
+            border-radius: 9999px;
+            background: rgba(120, 120, 128, 0.28);
+            transition: background-color 0.32s var(--ios-ease), box-shadow 0.32s var(--ios-ease);
+            flex-shrink: 0;
+        }
+        .dark .ios-switch {
+            background: rgba(120, 120, 128, 0.38);
+        }
+        .ios-switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 27px;
+            height: 27px;
+            border-radius: 9999px;
+            background: #ffffff;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.08);
+            transition: transform 0.36s var(--ios-spring), width 0.2s ease;
+        }
+        input:checked + .ios-switch {
+            background: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+        }
+        input:checked + .ios-switch::after {
+            transform: translateX(21px);
+        }
+        .assist-card {
+            transition: border-color 0.3s var(--ios-ease), background-color 0.3s var(--ios-ease), box-shadow 0.3s var(--ios-ease), transform 0.25s var(--ios-spring);
+        }
+        .assist-card.active {
+            border-color: rgba(249, 115, 22, 0.65);
+            background-color: rgba(249, 115, 22, 0.06);
+        }
+        .dark .assist-card.active {
+            border-color: rgba(251, 146, 60, 0.55);
+            background-color: rgba(249, 115, 22, 0.10);
         }
 
         /* Smooth sliding drawer for Booking Summary */
@@ -1085,6 +1170,26 @@
                             <p id="cart-hours" class="text-sm font-semibold text-center bg-gray-50 dark:bg-gray-900/60 rounded-xl py-2.5 mt-1"></p>
                         </div>
                     </div>
+
+                    <!-- Manual Assistance Add-On (iOS Settings Toggle) -->
+                    <label id="assist-card" for="assist-toggle" class="assist-card flex items-center justify-between gap-4 bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent cursor-pointer select-none active:scale-[0.99]">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 dark:text-orange-400 flex items-center justify-center flex-shrink-0">
+                                <i class="ph-fill ph-users-three text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm font-semibold text-gray-900 dark:text-white">Manual Assistance</span>
+                                    <span id="assist-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-400">+&#8377;200/hr</span>
+                                </div>
+                                <p id="assist-sub" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">On-site team support for lighting &amp; shoot setup</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="assist-toggle" class="sr-only">
+                            <span class="ios-switch" aria-hidden="true"></span>
+                        </div>
+                    </label>
                 </div>
 
                 <!-- STEP 2: Preferred Date -->
@@ -1128,6 +1233,10 @@
                             <div class="flex items-center justify-between text-sm mb-2">
                                 <span class="text-gray-500 dark:text-gray-400">Slot</span>
                                 <span id="sum-slot" class="font-semibold text-right">&mdash;</span>
+                            </div>
+                            <div id="sum-assist-row" class="hidden items-center justify-between text-sm mb-2">
+                                <span class="text-gray-500 dark:text-gray-400">Team Assistance</span>
+                                <span id="sum-assist" class="font-semibold text-orange-600 dark:text-orange-400 text-right">&mdash;</span>
                             </div>
                             <div class="flex items-center justify-between text-base pt-3 mt-3 border-t border-gray-200 dark:border-gray-700">
                                 <span class="font-semibold">Total</span>
@@ -1377,6 +1486,10 @@
                 <span class="text-gray-500 dark:text-gray-400">Slot</span>
                 <span id="conf-slot" class="font-semibold text-right">&mdash;</span>
             </div>
+            <div id="conf-assist-row" class="hidden items-center justify-between text-sm">
+                <span class="text-gray-500 dark:text-gray-400">Team Assistance</span>
+                <span id="conf-assist" class="font-semibold text-orange-600 dark:text-orange-400 text-right">&mdash;</span>
+            </div>
             <div class="flex items-center justify-between text-sm pt-2 mt-1 border-t border-gray-200 dark:border-gray-700">
                 <span class="font-semibold">Total</span>
                 <span id="conf-total" class="font-bold text-right">&mdash;</span>
@@ -1399,10 +1512,10 @@
         // --- Theme Toggle ---
         const themeToggleBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
         const htmlElement = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            htmlElement.classList.add('dark');
-        } else {
+        if (localStorage.theme === 'light') {
             htmlElement.classList.remove('dark');
+        } else {
+            htmlElement.classList.add('dark');
         }
         themeToggleBtns.forEach(btn => {
             if (btn) {
@@ -1433,7 +1546,8 @@
             fullday: { name: 'Full-Day Production', duration: 12, price: 6799 },
         };
 
-        const state = { cart: { quick: 0, creator: 0, halfday: 0, fullday: 0 }, date: null, start: null };
+        const ASSIST_RATE = 200; // ₹200 per hour for manual team assistance
+        const state = { cart: { quick: 0, creator: 0, halfday: 0, fullday: 0 }, assist: false, date: null, start: null };
 
         const dateInput        = document.getElementById('date');
         const slotWrap         = document.getElementById('slot-options');
@@ -1441,6 +1555,10 @@
         const summaryBox       = document.getElementById('booking-summary');
         const cartHoursEl      = document.getElementById('cart-hours');
         const cartHoursDrawer  = document.getElementById('cart-hours-drawer');
+        const assistToggle     = document.getElementById('assist-toggle');
+        const assistCard       = document.getElementById('assist-card');
+        const assistBadge      = document.getElementById('assist-badge');
+        const assistSub        = document.getElementById('assist-sub');
 
         function triggerPop(el) {
             if (!el) return;
@@ -1484,8 +1602,14 @@
         function totalHours() {
             return cartEntries().reduce(function (h, e) { return h + e.p.duration * e.qty; }, 0);
         }
-        function totalPrice() {
+        function packagePrice() {
             return cartEntries().reduce(function (s, e) { return s + e.p.price * e.qty; }, 0);
+        }
+        function assistPrice() {
+            return state.assist ? totalHours() * ASSIST_RATE : 0;
+        }
+        function totalPrice() {
+            return packagePrice() + assistPrice();
         }
         function cartLabel() {
             return cartEntries().map(function (e) { return e.p.name + ' ×' + e.qty; }).join(' + ');
@@ -1508,14 +1632,35 @@
                     b.disabled = atMax || overSpan;
                 });
             });
+            // Sync Manual Assistance card badge & subtitle
+            if (assistCard) assistCard.classList.toggle('active', state.assist);
+            if (assistBadge) {
+                if (state.assist && h > 0) {
+                    assistBadge.textContent = '+' + inr(assistPrice()) + ' (' + h + ' hr' + (h > 1 ? 's' : '') + ')';
+                } else {
+                    assistBadge.textContent = '+' + inr(ASSIST_RATE) + '/hr';
+                }
+                if (changedKey === 'assist' || (state.assist && changedKey)) triggerPop(assistBadge);
+            }
+            if (assistSub) {
+                assistSub.textContent = state.assist
+                    ? (h > 0 ? 'Added ' + inr(ASSIST_RATE) + '/hr × ' + h + ' hr' + (h > 1 ? 's' : '') + ' for on-site team support' : 'Will add ' + inr(ASSIST_RATE) + '/hr once you pick a package')
+                    : 'On-site team support for lighting & shoot setup';
+            }
+
             if (h > 0) {
-                cartHoursEl.textContent = 'Total: ' + h + ' hour' + (h > 1 ? 's' : '') + '  ·  ' + inr(totalPrice());
+                const assistNote = state.assist ? ' (incl. ' + inr(assistPrice()) + ' assistance)' : '';
+                cartHoursEl.textContent = 'Total: ' + h + ' hour' + (h > 1 ? 's' : '') + '  ·  ' + inr(totalPrice()) + assistNote;
                 cartHoursDrawer.classList.add('open');
                 if (changedKey) triggerPop(cartHoursEl);
             } else {
                 cartHoursDrawer.classList.remove('open');
             }
-            renderStartTimes();
+            if (changedKey === 'assist') {
+                updateSummary();
+            } else {
+                renderStartTimes();
+            }
         }
 
         function changeQty(key, delta) {
@@ -1541,13 +1686,33 @@
                 return;
             }
 
+            const now = new Date();
+            const localToday = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            const isToday = state.date === localToday;
+            const nowDecimal = now.getHours() + now.getMinutes() / 60;
+
             if (h >= STUDIO_SPAN) {
                 slotHint.classList.remove('hidden');
-                slotHint.textContent = 'Your selection fills the full day. The studio is reserved for you 9:00 AM – 9:00 PM.';
                 const label = fmtHour(STUDIO_START) + ' – ' + fmtHour(STUDIO_END) + ' (Full Day)';
+                const past = isToday && STUDIO_START < nowDecimal;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'option-btn slot-btn selected bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent flex items-center justify-between';
+                btn.disabled = past;
+
+                if (past) {
+                    slotHint.textContent = 'Full-day slot (9:00 AM – 9:00 PM) is unavailable for today. Pick tomorrow or a future date.';
+                    btn.className = 'option-btn slot-btn slot-past col-span-2 sm:col-span-3 rounded-2xl px-4 py-3.5 flex items-center justify-between';
+                    btn.setAttribute('aria-label', label + ' unavailable');
+                    btn.innerHTML =
+                        '<span class="slot-time text-sm font-semibold">' + label + '</span>' +
+                        '<span class="w-2 h-2 rounded-full bg-gray-400/35 dark:bg-gray-500/35 flex-shrink-0"></span>';
+                    slotWrap.appendChild(btn);
+                    updateSummary();
+                    return;
+                }
+
+                slotHint.textContent = 'Your selection fills the full day. The studio is reserved for you 9:00 AM – 9:00 PM.';
+                btn.className = 'option-btn slot-btn selected col-span-2 sm:col-span-3 bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent flex items-center justify-between';
                 btn.innerHTML =
                     '<span class="slot-time text-sm font-semibold">' + label + '</span>' +
                     '<span class="slot-dot w-2.5 h-2.5 rounded-full bg-green-500"></span>';
@@ -1563,12 +1728,7 @@
             }
 
             slotHint.classList.remove('hidden');
-            slotHint.textContent = 'Pick when your ' + h + '-hour session should start.';
-
-            const now = new Date();
-            const localToday = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-            const isToday = state.date === localToday;
-            const nowDecimal = now.getHours() + now.getMinutes() / 60;
+            let availableCount = 0;
 
             starts.forEach(function (s, idx) {
                 const label = fmtHour(s) + ' – ' + fmtHour(s + h);
@@ -1578,13 +1738,15 @@
                 btn.disabled = past;
                 btn.style.animationDelay = (idx * 35) + 'ms';
                 if (past) {
-                    btn.className = 'option-btn slot-btn bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent flex items-center justify-between opacity-40 cursor-not-allowed';
+                    btn.className = 'option-btn slot-btn slot-past rounded-2xl px-4 py-3.5 flex items-center justify-between';
+                    btn.setAttribute('aria-label', label + ' unavailable');
                     btn.innerHTML =
-                        '<span class="slot-time text-sm font-semibold line-through">' + label + '</span>' +
-                        '<span class="text-xs font-medium text-gray-400">Passed</span>';
+                        '<span class="slot-time text-sm font-semibold">' + label + '</span>' +
+                        '<span class="w-2 h-2 rounded-full bg-gray-400/35 dark:bg-gray-500/35 flex-shrink-0"></span>';
                     slotWrap.appendChild(btn);
                     return;
                 }
+                availableCount++;
                 btn.className = 'option-btn slot-btn bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent flex items-center justify-between';
                 btn.innerHTML =
                     '<span class="slot-time text-sm font-semibold">' + label + '</span>' +
@@ -1597,18 +1759,31 @@
                 });
                 slotWrap.appendChild(btn);
             });
+
+            slotHint.textContent = availableCount > 0
+                ? 'Pick when your ' + h + '-hour session should start.'
+                : 'No slots left for today. Pick tomorrow or a future date.';
             updateSummary();
         }
 
         function updateSummary() {
             const h = totalHours();
-            const needsStart = h > 0 && h < STUDIO_SPAN;
-            const ready = h > 0 && state.date && (!needsStart || state.start);
+            const ready = h > 0 && state.date && !!state.start;
             if (ready) {
                 document.getElementById('sum-pkg').textContent = cartLabel() + '  ·  ' + h + ' hr total';
                 document.getElementById('sum-date').textContent = prettyDate(state.date);
                 document.getElementById('sum-slot').textContent = state.start || '9:00 AM – 9:00 PM (Full Day)';
-                document.getElementById('sum-total').textContent = inr(totalPrice());
+                const sumAssistRow = document.getElementById('sum-assist-row');
+                if (state.assist) {
+                    document.getElementById('sum-assist').textContent = '+' + inr(assistPrice()) + ' (' + inr(ASSIST_RATE) + '/hr × ' + h + ')';
+                    sumAssistRow.classList.remove('hidden');
+                    sumAssistRow.classList.add('flex');
+                } else {
+                    sumAssistRow.classList.add('hidden');
+                    sumAssistRow.classList.remove('flex');
+                }
+                const sumTotalEl = document.getElementById('sum-total');
+                sumTotalEl.textContent = inr(totalPrice());
                 summaryBox.classList.add('open');
             } else {
                 summaryBox.classList.remove('open');
@@ -1620,6 +1795,13 @@
                 changeQty(btn.dataset.pkg, parseInt(btn.dataset.step, 10));
             });
         });
+
+        if (assistToggle) {
+            assistToggle.addEventListener('change', function () {
+                state.assist = assistToggle.checked;
+                renderCart('assist');
+            });
+        }
 
         document.querySelectorAll('.plan-select-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -1650,8 +1832,12 @@
             if (h === 0) { alert('Please add at least one package.'); return; }
             if (!state.date) { alert('Please pick a date.'); return; }
             if (state.date < localISO(new Date())) { alert('Please pick today or a future date.'); return; }
-            const needsStart = h < STUDIO_SPAN;
-            if (needsStart && !state.start) { alert('Please pick a start time.'); return; }
+            if (!state.start) {
+                alert(h >= STUDIO_SPAN
+                    ? 'Full-day slot is unavailable for today. Please pick tomorrow or a future date.'
+                    : 'Please pick an available start time.');
+                return;
+            }
 
             const name = document.getElementById('name').value;
             const phone = document.getElementById('phone').value;
@@ -1659,6 +1845,7 @@
             const pkgText = cartLabel();
             const hoursText = h + ' hour' + (h > 1 ? 's' : '');
             const slotText = state.start || '9:00 AM – 9:00 PM (Full Day)';
+            const assistText = state.assist ? ('Yes (+' + inr(assistPrice()) + ' · ' + inr(ASSIST_RATE) + '/hr)') : 'No';
             const totalText = inr(totalPrice());
             const confPkgText = pkgText + '  ·  ' + hoursText;
 
@@ -1675,6 +1862,7 @@
                         Mobile: phone,
                         Packages: pkgText,
                         Hours: hoursText,
+                        Assistance: assistText,
                         Date: dateText,
                         Time: slotText,
                         Total: totalText,
@@ -1684,6 +1872,7 @@
                             'Mobile: ' + phone + '\n' +
                             'Package(s): ' + pkgText + '\n' +
                             'Total Hours: ' + hoursText + '\n' +
+                            'Team Assistance: ' + assistText + '\n' +
                             'Date: ' + dateText + '\n' +
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
@@ -1704,6 +1893,7 @@
                         description:
                             'Package(s): ' + pkgText + '\n' +
                             'Total Hours: ' + hoursText + '\n' +
+                            'Team Assistance: ' + assistText + '\n' +
                             'Date: ' + dateText + '\n' +
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
@@ -1717,6 +1907,7 @@
                 'Mobile: ' + phone + '\n' +
                 'Package(s): ' + pkgText + '\n' +
                 'Total Hours: ' + hoursText + '\n' +
+                'Team Assistance: ' + assistText + '\n' +
                 'Date: ' + dateText + '\n' +
                 'Time: ' + slotText + '\n' +
                 'Total: ' + totalText + '\n\n' +
@@ -1727,12 +1918,23 @@
             document.getElementById('conf-pkg').textContent = confPkgText;
             document.getElementById('conf-date').textContent = dateText;
             document.getElementById('conf-slot').textContent = slotText;
+            const confAssistRow = document.getElementById('conf-assist-row');
+            if (state.assist) {
+                document.getElementById('conf-assist').textContent = '+' + inr(assistPrice());
+                confAssistRow.classList.remove('hidden');
+                confAssistRow.classList.add('flex');
+            } else {
+                confAssistRow.classList.add('hidden');
+                confAssistRow.classList.remove('flex');
+            }
             document.getElementById('conf-total').textContent = totalText;
             iosAlertBackdrop.classList.add('active');
             iosAlert.classList.add('active');
 
             bookingForm.reset();
             state.cart = { quick: 0, creator: 0, halfday: 0, fullday: 0 };
+            state.assist = false;
+            if (assistToggle) assistToggle.checked = false;
             state.start = null;
             dateInput.value = iso; state.date = iso;
             renderCart();
