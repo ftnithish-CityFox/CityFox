@@ -658,6 +658,86 @@
         }
         .faq-item.open .faq-icon { transform: rotate(45deg); }
 
+        /* Christmas Bowl Offer (iOS Festive Glass Accent) */
+        .xmas-hero-pill {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.14), rgba(249, 115, 22, 0.14));
+            border: 1px solid rgba(239, 68, 68, 0.32);
+            transition: transform 0.28s var(--ios-spring), box-shadow 0.3s ease, background-color 0.25s ease;
+        }
+        .dark .xmas-hero-pill {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(249, 115, 22, 0.18));
+            border-color: rgba(248, 113, 113, 0.34);
+        }
+        .xmas-hero-pill:active {
+            transform: scale(0.95);
+        }
+        .xmas-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 247, 245, 0.96));
+            border: 1.5px solid rgba(239, 68, 68, 0.28);
+            box-shadow: 0 20px 50px -18px rgba(220, 38, 38, 0.16), 0 10px 30px -12px rgba(0, 0, 0, 0.06);
+        }
+        .dark .xmas-card {
+            background: linear-gradient(145deg, rgba(32, 24, 26, 0.95), rgba(24, 24, 27, 0.96));
+            border-color: rgba(248, 113, 113, 0.32);
+            box-shadow: 0 22px 54px -16px rgba(220, 38, 38, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+        .xmas-offer-item {
+            transition: transform 0.28s var(--ios-spring), background-color 0.25s ease, border-color 0.25s ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .xmas-offer-item:hover {
+                transform: translateY(-2px);
+                border-color: rgba(248, 113, 113, 0.45);
+            }
+        }
+        .xmas-offer-item:active {
+            transform: scale(0.985);
+        }
+        @keyframes xmasOrbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-14px, 12px) scale(1.08); }
+        }
+        .xmas-orb {
+            animation: xmasOrbFloat 10s ease-in-out infinite;
+        }
+        /* Santa Cap floating animation on Christmas Bowl Offer Card */
+        @keyframes capFloat {
+            0%, 100% { transform: rotate(-14deg) translateY(0px); }
+            50% { transform: rotate(-11deg) translateY(-3px); }
+        }
+        .santa-cap-badge {
+            animation: capFloat 4.5s ease-in-out infinite;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+            transform-origin: bottom center;
+        }
+        /* Xmas Drop glassy accent card */
+        .xmas-bolt-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(255, 244, 242, 0.92));
+            border-color: rgba(239, 68, 68, 0.55);
+            box-shadow: 0 14px 36px -12px rgba(220, 38, 38, 0.18);
+        }
+        .dark .xmas-bolt-card {
+            background: linear-gradient(155deg, rgba(38, 26, 29, 0.94), rgba(28, 28, 30, 0.96));
+            border-color: rgba(248, 113, 113, 0.50);
+            box-shadow: 0 16px 40px -12px rgba(220, 38, 38, 0.26);
+        }
+        /* Subtle festive scroll hairline & red Christmas WhatsApp CTA while promo is live */
+        body.xmas-active #scroll-progress {
+            background: linear-gradient(90deg, #dc2626, #f97316, #10b981);
+        }
+        body.xmas-active .confirm-wa-btn {
+            background: linear-gradient(135deg, #dc2626, #ef4444, #f97316);
+            box-shadow: 0 12px 28px -6px rgba(220, 38, 38, 0.42);
+        }
+        .pkg-card.xmas-bolt-opt:not(.selected) {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.06));
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .dark .pkg-card.xmas-bolt-opt:not(.selected) {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.16), rgba(249, 115, 22, 0.10));
+            border-color: rgba(248, 113, 113, 0.38);
+        }
+
         /* Subtle breathing ambient glow inside booking card */
         @keyframes ambientFloat {
             0%, 100% { transform: translate(33%, -50%) scale(1); }
@@ -755,13 +835,20 @@
     <!-- Explore Studio Section -->
     <main id="explore" class="max-w-7xl mx-auto px-5 sm:px-6 pt-24 md:pt-36 mb-28 md:mb-32 scroll-mt-32">
         <div class="text-center mb-10 md:mb-12 flex flex-col items-center">
-            <!-- Live Studio Status Dynamic Pill -->
-            <div id="studio-status-pill" class="ios-hero-enter inline-flex items-center gap-2 glass-nav px-3.5 py-1.5 rounded-full text-xs font-medium text-gray-700 dark:text-gray-300 shadow-sm mb-4">
-                <span class="relative flex h-2 w-2">
-                    <span id="status-dot-ping" class="status-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                </span>
-                <span id="status-text">Open Now &middot; 9 AM &ndash; 9 PM</span>
+            <!-- Live Studio Status & Christmas Promo Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                <div id="studio-status-pill" class="ios-hero-enter inline-flex items-center gap-2 glass-nav px-3.5 py-1.5 rounded-full text-xs font-medium text-gray-700 dark:text-gray-300 shadow-sm">
+                    <span class="relative flex h-2 w-2">
+                        <span id="status-dot-ping" class="status-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span id="status-text">Open Now &middot; 9 AM &ndash; 9 PM</span>
+                </div>
+                <a href="#christmas-offer" id="xmas-hero-pill" class="ios-hero-enter xmas-hero-pill cta-shimmer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-red-600 dark:text-red-300 shadow-sm backdrop-blur-md" style="animation-delay: 40ms;">
+                    <span>&#127876;</span>
+                    <span>Christmas Bowl Offers &middot; Dec 10 to 25</span>
+                    <i class="ph ph-arrow-right text-xs"></i>
+                </a>
             </div>
 
             <h1 class="ios-hero-enter text-4xl md:text-6xl font-bold tracking-tight mb-7 md:mb-8" style="animation-delay: 50ms;">Explore Studio</h1>
@@ -981,8 +1068,98 @@
         </div>
     </section>
 
-    <!-- Book a Session Section (plans on top, form below) -->
+    <!-- Book a Session Section (Christmas Promo + plans + form) -->
     <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-6 mb-16 scroll-mt-32">
+        <!-- Highlighted Christmas Bowl Offers Card (Valid Dec 10 to Dec 25, 2026) -->
+        <div id="christmas-offer" data-xmas-only class="ios-reveal relative mt-4 mb-16 md:mb-20 scroll-mt-28">
+            <!-- Christmas Santa Cap perched on top-left corner of the Offer Card -->
+            <div class="santa-cap-badge pointer-events-none absolute -top-9 -left-3 sm:-top-11 sm:-left-5 z-20 w-20 h-20 sm:w-24 sm:h-24 select-none" aria-hidden="true">
+                <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="santaRed" x1="18" y1="15" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#EF4444"/>
+                            <stop offset="55%" stop-color="#DC2626"/>
+                            <stop offset="100%" stop-color="#991B1B"/>
+                        </linearGradient>
+                        <linearGradient id="santaFur" x1="10" y1="74" x2="105" y2="96" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#E5E7EB"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M18 76 C22 34, 52 12, 86 18 C98 20, 104 30, 102 42 C96 34, 86 33, 78 39 C72 44, 74 60, 86 76 Z" fill="url(#santaRed)"/>
+                    <path d="M30 66 C34 38, 56 22, 80 24" stroke="rgba(255,255,255,0.32)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="103" cy="43" r="11" fill="url(#santaFur)"/>
+                    <circle cx="100" cy="40" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+                    <rect x="10" y="70" width="84" height="21" rx="10.5" fill="url(#santaFur)"/>
+                    <rect x="16" y="74" width="72" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85"/>
+                </svg>
+            </div>
+
+            <div class="xmas-card relative rounded-[2.5rem] md:rounded-[3rem] p-6 sm:p-8 md:p-12 overflow-hidden">
+                <div class="xmas-orb absolute -top-20 -right-16 w-64 h-64 rounded-full bg-red-500/15 dark:bg-red-500/20 blur-3xl pointer-events-none"></div>
+                <div class="xmas-orb absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-emerald-500/15 dark:bg-emerald-500/15 blur-3xl pointer-events-none" style="animation-delay: -4s;"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-col items-center text-center mb-8 md:mb-10 pt-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-300 bg-red-500/10 dark:bg-red-500/20 border border-red-500/20 px-4 py-1.5 rounded-full mb-4">
+                            <span>&#127876;</span> Limited Run &middot; Dec 10 to Dec 25
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-3">
+                            Christmas Bowl Offers
+                        </h2>
+                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+                            Book your shoot with any pricing package between December 10 and December 25 to unlock one surprise slip from our Christmas bowl, valid on your next shoot! No package limits at all, book anything up to 12 hours within our 9:00 AM to 9:00 PM studio hours.
+                        </p>
+                    </div>
+
+                    <!-- 7 Surprise Offers Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5 max-w-5xl mx-auto mb-8">
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">01</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">50% OFF on a 12 hour booking</span>
+                        </div>
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">02</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">FLAT &#8377;100 OFF</span>
+                        </div>
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">03</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">20% OFF on your next booking</span>
+                        </div>
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">04</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">3 hour booking for just &#8377;1,499</span>
+                        </div>
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">05</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">FREE ASSISTANCE</span>
+                        </div>
+                        <div class="xmas-offer-item flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">06</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">FREE 1 HOUR on your next booking</span>
+                        </div>
+                        <div class="xmas-offer-item sm:col-span-2 lg:col-span-3 lg:max-w-md lg:mx-auto lg:w-full flex items-center gap-3.5 bg-white/80 dark:bg-white/[0.05] backdrop-blur-md rounded-2xl px-4 py-3.5 border border-gray-200/70 dark:border-white/10">
+                            <span class="w-8 h-8 rounded-full bg-emerald-900 dark:bg-emerald-500/20 text-white dark:text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">07</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">FLAT &#8377;500 OFF on a 12 hour booking</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tagline + Quick Action -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-red-500/15 dark:border-white/10 max-w-5xl mx-auto">
+                        <div class="flex items-center gap-2.5 text-center sm:text-left">
+                            <span class="text-lg">&#127873;</span>
+                            <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                                One slip. One surprise. Your next booking gets better.
+                            </p>
+                        </div>
+                        <a href="#booking-form" class="cta-shimmer inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-orange-500 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-lg shadow-red-500/25 hover:scale-105 active:scale-95 transition-transform duration-300 w-full sm:w-auto">
+                            Book &amp; Pick Your Slip <i class="ph ph-arrow-down text-base"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Studio Rental Packages (iOS pricing cards) -->
         <div class="text-center mb-12 ios-reveal">
             <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-500 dark:text-blue-400 bg-blue-500/10 px-4 py-1.5 rounded-full mb-5">
@@ -995,7 +1172,53 @@
             <p class="text-sm font-medium text-gray-400 dark:text-gray-500 mt-2">Standard rate &middot; &#8377;699 / hour</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="pricing-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Xmas Drop (Holiday Special: 2 Hours · ₹999) -->
+            <div data-xmas-only class="ios-reveal ios-spotlight xmas-bolt-card relative rounded-[2rem] p-7 hover:shadow-xl active:scale-[0.99] transition-all duration-300 md:hover:-translate-y-1.5 flex flex-col border-2 ring-4 ring-red-500/15" style="transition-delay: 0ms;">
+                <!-- Santa Cap on Xmas Drop card -->
+                <div class="santa-cap-badge pointer-events-none absolute -top-7 -left-3 z-20 w-14 h-14 select-none" aria-hidden="true">
+                    <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="santaRedBolt" x1="18" y1="15" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#EF4444"/>
+                                <stop offset="55%" stop-color="#DC2626"/>
+                                <stop offset="100%" stop-color="#991B1B"/>
+                            </linearGradient>
+                            <linearGradient id="santaFurBolt" x1="10" y1="74" x2="105" y2="96" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E5E7EB"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 76 C22 34, 52 12, 86 18 C98 20, 104 30, 102 42 C96 34, 86 33, 78 39 C72 44, 74 60, 86 76 Z" fill="url(#santaRedBolt)"/>
+                        <path d="M30 66 C34 38, 56 22, 80 24" stroke="rgba(255,255,255,0.32)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="103" cy="43" r="11" fill="url(#santaFurBolt)"/>
+                        <circle cx="100" cy="40" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+                        <rect x="10" y="70" width="84" height="21" rx="10.5" fill="url(#santaFurBolt)"/>
+                        <rect x="16" y="74" width="72" height="5" rx="2.5" fill="#FFFFFF" opacity="0.85"/>
+                    </svg>
+                </div>
+                <div class="spotlight-layer"></div>
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-orange-500 text-white text-[11px] font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                    &#127876; Limited Run
+                </span>
+                <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/15 flex items-center justify-center text-red-600 dark:text-red-400">
+                        <i class="ph-fill ph-sparkle text-xl"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-red-600 dark:text-red-400 uppercase tracking-wide">Save &#8377;399</span>
+                </div>
+                <h3 class="font-display text-xl font-semibold tracking-tight mb-1">Xmas Drop</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">2 Hours &middot; Dec 10 to 25</p>
+                <div class="flex items-end gap-1.5 mb-1">
+                    <span class="text-3xl font-bold tracking-tight">&#8377;999</span>
+                    <span class="text-xs text-gray-400 line-through mb-1">&#8377;1,398</span>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 mb-5">&#8377;499.50 / hour</p>
+                <button type="button" data-pkg="xmasbolt" class="plan-select-btn cta-shimmer mt-auto w-full text-center bg-gradient-to-r from-red-600 to-orange-500 hover:opacity-95 active:scale-95 text-white font-semibold py-3 rounded-2xl transition-all text-sm shadow-md shadow-red-500/20">
+                    Select
+                </button>
+            </div>
+
             <!-- First Frame -->
             <div class="ios-reveal ios-spotlight relative bg-white dark:bg-ios-cardDark rounded-[2rem] p-7 shadow-soft hover:shadow-xl active:scale-[0.99] transition-all duration-300 md:hover:-translate-y-1.5 flex flex-col border border-gray-200/80 dark:border-gray-800" style="transition-delay: 0ms;">
                 <div class="spotlight-layer"></div>
@@ -1123,9 +1346,22 @@
                         </label>
                         <span class="text-[11px] text-gray-400 dark:text-gray-500">Mix &amp; match, they add up</span>
                     </div>
-                    <div id="package-options" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div id="package-options" class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div data-xmas-only class="option-btn pkg-card xmas-bolt-opt col-span-2 lg:col-span-1 rounded-2xl px-4 py-3.5 border-2 border-transparent" data-pkg="xmasbolt">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="block text-sm font-semibold">Xmas Drop &#127876;</span>
+                                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-red-500/15 text-red-600 dark:text-red-300 lg:hidden">Special</span>
+                            </div>
+                            <span class="block text-xs opacity-60 mt-0.5">2 Hours</span>
+                            <span class="block text-sm font-bold mt-1.5">&#8377;999</span>
+                            <div class="flex items-center justify-between mt-3">
+                                <button type="button" class="pkg-step w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-lg leading-none font-bold disabled:opacity-30" data-pkg="xmasbolt" data-step="-1" aria-label="Remove one">&minus;</button>
+                                <span class="pkg-qty text-sm font-bold w-6 text-center" data-pkg="xmasbolt">0</span>
+                                <button type="button" class="pkg-step w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center text-lg leading-none font-bold disabled:opacity-30 disabled:cursor-not-allowed" data-pkg="xmasbolt" data-step="1" aria-label="Add one">+</button>
+                            </div>
+                        </div>
                         <div class="option-btn pkg-card bg-gray-100 dark:bg-gray-900 rounded-2xl px-4 py-3.5 border-2 border-transparent" data-pkg="quick">
-                            <span class="block text-sm font-semibold">First Frame</span>
+                            <span class="block text-sm font-semibold">First Frame &#9889;</span>
                             <span class="block text-xs opacity-60 mt-0.5">1 Hour</span>
                             <span class="block text-sm font-bold mt-1.5">&#8377;699</span>
                             <div class="flex items-center justify-between mt-3">
@@ -1200,6 +1436,7 @@
                     </label>
                     <input type="date" id="date" required
                            class="ios-input w-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white rounded-2xl px-5 py-4 border-none outline-none cursor-pointer dark:[color-scheme:dark]">
+
                 </div>
 
                 <!-- STEP 3: Available Slots -->
@@ -1238,6 +1475,10 @@
                                 <span class="text-gray-500 dark:text-gray-400">Team Assistance</span>
                                 <span id="sum-assist" class="font-semibold text-orange-600 dark:text-orange-400 text-right">&mdash;</span>
                             </div>
+                            <div id="sum-xmas-row" class="hidden items-center justify-between text-sm mb-2">
+                                <span class="text-gray-500 dark:text-gray-400">Christmas Bowl</span>
+                                <span class="font-semibold text-red-600 dark:text-red-400 text-right">&#127873; 1 Slip (Next Shoot)</span>
+                            </div>
                             <div class="flex items-center justify-between text-base pt-3 mt-3 border-t border-gray-200 dark:border-gray-700">
                                 <span class="font-semibold">Total</span>
                                 <span id="sum-total" class="font-bold">&mdash;</span>
@@ -1247,7 +1488,7 @@
                 </div>
 
                 <div class="pt-2">
-                    <button type="submit" class="cta-shimmer w-full bg-[#25D366] text-white py-4 rounded-2xl font-semibold text-base sm:text-lg hover:scale-[1.015] active:scale-[0.97] transition-transform duration-300 shadow-lg shadow-[#25D366]/25 flex justify-center items-center gap-2">
+                    <button type="submit" class="confirm-wa-btn cta-shimmer w-full bg-[#25D366] text-white py-4 rounded-2xl font-semibold text-base sm:text-lg hover:scale-[1.015] active:scale-[0.97] transition-transform duration-300 shadow-lg shadow-[#25D366]/25 flex justify-center items-center gap-2">
                         Confirm Slot on WhatsApp <i class="ph ph-whatsapp-logo text-xl"></i>
                     </button>
                     <p class="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">This opens WhatsApp with your details already typed in. Just tap send.</p>
@@ -1270,6 +1511,21 @@
         </div>
 
         <div class="space-y-4" id="faq-list">
+            <!-- FAQ Item (Christmas Bowl Offer) -->
+            <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-red-500/25 dark:border-red-500/25 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 0ms;">
+                <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6 active:bg-gray-50/80 dark:active:bg-white/5 transition-colors">
+                    <span class="font-semibold text-base md:text-lg">&#127876; How does the Christmas Bowl Offer work?</span>
+                    <i class="ph ph-plus faq-icon text-xl text-red-500 flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="overflow-hidden">
+                        <p class="px-6 pb-6 md:px-8 md:pb-7 text-gray-600 dark:text-gray-400 leading-relaxed">
+                            First, book a shoot with any pricing package for a date between December 10 and December 25. You will unlock one surprise slip from our Christmas bowl that you can pick and redeem on your next shoot! There is no package limit at all, so you can book anything from 1 hour up to a full 12 hour session within our 9:00 AM to 9:00 PM studio hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- FAQ Item -->
             <div class="faq-item ios-reveal bg-white dark:bg-ios-cardDark rounded-[1.75rem] border border-gray-100 dark:border-gray-800 shadow-soft overflow-hidden transition-colors duration-300" style="transition-delay: 0ms;">
                 <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 md:px-8 md:py-6 active:bg-gray-50/80 dark:active:bg-white/5 transition-colors">
@@ -1309,7 +1565,7 @@
                 <div class="faq-answer">
                     <div class="overflow-hidden">
                         <p class="px-6 pb-6 md:px-8 md:pb-7 text-gray-600 dark:text-gray-400 leading-relaxed">
-                            Just choose your package, pick a date and time in the form above, and tap Confirm. Your details come straight to us on WhatsApp, and we usually reply within 1 to 2 hours to lock in your slot.
+                            Just choose your package, pick a date and time in the form above, and tap Confirm. Your details come straight to us on WhatsApp and email, and we usually reply within 1 to 2 hours to lock in your slot.
                         </p>
                     </div>
                 </div>
@@ -1505,6 +1761,10 @@
                 <span class="text-gray-500 dark:text-gray-400">Team Assistance</span>
                 <span id="conf-assist" class="font-semibold text-orange-600 dark:text-orange-400 text-right">&mdash;</span>
             </div>
+            <div id="conf-xmas-row" class="hidden items-center justify-between text-sm">
+                <span class="text-gray-500 dark:text-gray-400">Christmas Bowl</span>
+                <span class="font-semibold text-red-600 dark:text-red-400 text-right">&#127873; 1 Slip (Next Shoot)</span>
+            </div>
             <div class="flex items-center justify-between text-sm pt-2 mt-1 border-t border-gray-200 dark:border-gray-700">
                 <span class="font-semibold">Total</span>
                 <span id="conf-total" class="font-bold text-right">&mdash;</span>
@@ -1555,14 +1815,20 @@
         const STUDIO_END   = 21;  // 9:00 PM
 
         const PACKAGES = {
-            quick:   { name: 'First Frame',          duration: 1,  price: 699 },
-            creator: { name: 'Creator Pack',        duration: 3,  price: 1799 },
-            halfday: { name: 'Half-Day Production', duration: 6,  price: 3499 },
-            fullday: { name: 'Full-Day Production', duration: 12, price: 6799 },
+            xmasbolt: { name: 'Xmas Drop',      duration: 2,  price: 999 },
+            quick:    { name: 'First Frame',         duration: 1,  price: 699 },
+            creator:  { name: 'Creator Pack',        duration: 3,  price: 1799 },
+            halfday:  { name: 'Half-Day Production', duration: 6,  price: 3499 },
+            fullday:  { name: 'Full-Day Production', duration: 12, price: 6799 },
         };
 
         const ASSIST_RATE = 200; // ₹200 per hour for manual team assistance
-        const state = { cart: { quick: 0, creator: 0, halfday: 0, fullday: 0 }, assist: false, date: null, start: null };
+        const XMAS_START  = '2026-12-10';
+        const XMAS_END    = '2026-12-25';
+        function isChristmasPromoDate(dateStr) {
+            return !!dateStr && dateStr >= XMAS_START && dateStr <= XMAS_END;
+        }
+        const state = { cart: { xmasbolt: 0, quick: 0, creator: 0, halfday: 0, fullday: 0 }, assist: false, date: null, start: null };
 
         const dateInput        = document.getElementById('date');
         const slotWrap         = document.getElementById('slot-options');
@@ -1797,6 +2063,12 @@
                     sumAssistRow.classList.add('hidden');
                     sumAssistRow.classList.remove('flex');
                 }
+                const xmasEligible = isChristmasPromoDate(state.date);
+                const sumXmasRow = document.getElementById('sum-xmas-row');
+                if (sumXmasRow) {
+                    sumXmasRow.classList.toggle('hidden', !xmasEligible);
+                    sumXmasRow.classList.toggle('flex', xmasEligible);
+                }
                 const sumTotalEl = document.getElementById('sum-total');
                 sumTotalEl.textContent = inr(totalPrice());
                 summaryBox.classList.add('open');
@@ -1861,6 +2133,8 @@
             const hoursText = h + ' hour' + (h > 1 ? 's' : '');
             const slotText = state.start || '9:00 AM – 9:00 PM (Full Day)';
             const assistText = state.assist ? ('Yes (+' + inr(assistPrice()) + ' · ' + inr(ASSIST_RATE) + '/hr)') : 'No';
+            const xmasEligible = isChristmasPromoDate(state.date);
+            const xmasLine = xmasEligible ? 'Christmas Bowl Offer: Unlocked 1 Surprise Slip (for next shoot)\n' : '';
             const totalText = inr(totalPrice());
             const confPkgText = pkgText + '  ·  ' + hoursText;
 
@@ -1888,6 +2162,7 @@
                             'Package(s): ' + pkgText + '\n' +
                             'Total Hours: ' + hoursText + '\n' +
                             'Team Assistance: ' + assistText + '\n' +
+                            xmasLine +
                             'Date: ' + dateText + '\n' +
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
@@ -1909,6 +2184,7 @@
                             'Package(s): ' + pkgText + '\n' +
                             'Total Hours: ' + hoursText + '\n' +
                             'Team Assistance: ' + assistText + '\n' +
+                            xmasLine +
                             'Date: ' + dateText + '\n' +
                             'Time: ' + slotText + '\n' +
                             'Total: ' + totalText
@@ -1923,6 +2199,7 @@
                 'Package(s): ' + pkgText + '\n' +
                 'Total Hours: ' + hoursText + '\n' +
                 'Team Assistance: ' + assistText + '\n' +
+                xmasLine +
                 'Date: ' + dateText + '\n' +
                 'Time: ' + slotText + '\n' +
                 'Total: ' + totalText + '\n\n' +
@@ -1942,12 +2219,17 @@
                 confAssistRow.classList.add('hidden');
                 confAssistRow.classList.remove('flex');
             }
+            const confXmasRow = document.getElementById('conf-xmas-row');
+            if (confXmasRow) {
+                confXmasRow.classList.toggle('hidden', !xmasEligible);
+                confXmasRow.classList.toggle('flex', xmasEligible);
+            }
             document.getElementById('conf-total').textContent = totalText;
             iosAlertBackdrop.classList.add('active');
             iosAlert.classList.add('active');
 
             bookingForm.reset();
-            state.cart = { quick: 0, creator: 0, halfday: 0, fullday: 0 };
+            state.cart = { xmasbolt: 0, quick: 0, creator: 0, halfday: 0, fullday: 0 };
             state.assist = false;
             if (assistToggle) assistToggle.checked = false;
             state.start = null;
@@ -2086,6 +2368,31 @@
                 dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-500';
                 ping.className = 'hidden';
                 text.textContent = 'Closed · Opens at 9 AM';
+            }
+        })();
+
+        // 1b. Christmas Theme & Auto-Expiry after Dec 25, 2026
+        (function syncChristmasPromo() {
+            const todayStr = localISO(new Date());
+            const isPromoActive = todayStr <= XMAS_END;
+            document.body.classList.toggle('xmas-active', isPromoActive);
+
+            if (!isPromoActive) {
+                const heroPill = document.getElementById('xmas-hero-pill');
+                if (heroPill) heroPill.classList.add('hidden');
+                document.querySelectorAll('[data-xmas-only]').forEach(function (el) {
+                    el.classList.add('hidden');
+                });
+                const pricingGrid = document.getElementById('pricing-grid');
+                if (pricingGrid) {
+                    pricingGrid.classList.remove('lg:grid-cols-5');
+                    pricingGrid.classList.add('lg:grid-cols-4');
+                }
+                const pkgOpts = document.getElementById('package-options');
+                if (pkgOpts) {
+                    pkgOpts.classList.remove('lg:grid-cols-5');
+                    pkgOpts.classList.add('lg:grid-cols-4');
+                }
             }
         })();
 
